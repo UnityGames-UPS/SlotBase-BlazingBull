@@ -1,0 +1,1079 @@
+fileFormatVersion: 2
+guid: 255fc45b8d228a0459e12a75db0d63c2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8279529665919303052
+    second: spin numbers_0
+  - first:
+      213: 2960174923039412639
+    second: spin numbers_1
+  - first:
+      213: 4675151091989260670
+    second: spin numbers_2
+  - first:
+      213: 2693861746555632599
+    second: spin numbers_3
+  - first:
+      213: 2678041097140222825
+    second: spin numbers_4
+  - first:
+      213: 2657021805221545540
+    second: spin numbers_5
+  - first:
+      213: -5098080478268532694
+    second: spin numbers_6
+  - first:
+      213: 2390196382600855854
+    second: spin numbers_7
+  - first:
+      213: -2173199379525913117
+    second: spin numbers_8
+  - first:
+      213: 3320857458275846158
+    second: spin numbers_9
+  - first:
+      213: 875199112306468364
+    second: spin numbers_10
+  - first:
+      213: -3190858550209853761
+    second: spin numbers_11
+  - first:
+      213: -5778571669220718250
+    second: spin numbers_12
+  - first:
+      213: -7369930500432670695
+    second: spin numbers_13
+  - first:
+      213: -6886768992289272850
+    second: spin numbers_14
+  - first:
+      213: -7935821528095498381
+    second: spin numbers_15
+  - first:
+      213: -1055903775721533781
+    second: spin numbers_16
+  - first:
+      213: 6004523001834051468
+    second: spin numbers_17
+  - first:
+      213: -6705535168991041351
+    second: spin numbers_18
+  - first:
+      213: 6770833684133884190
+    second: spin numbers_19
+  - first:
+      213: 312426155669517387
+    second: spin numbers_20
+  - first:
+      213: -6741443669861843681
+    second: spin numbers_21
+  - first:
+      213: 96636716958410309
+    second: spin numbers_22
+  - first:
+      213: -4119445628860946841
+    second: spin numbers_23
+  - first:
+      213: -9052982708717065067
+    second: spin numbers_24
+  - first:
+      213: 6928460907032405940
+    second: spin numbers_25
+  - first:
+      213: 3412446704432407841
+    second: spin numbers_26
+  - first:
+      213: -529919273012675891
+    second: spin numbers_27
+  - first:
+      213: -6200842869307172040
+    second: spin numbers_28
+  - first:
+      213: 1169280089255049969
+    second: spin numbers_29
+  - first:
+      213: -1287554076031371031
+    second: spin numbers_30
+  - first:
+      213: -3621017528822166307
+    second: spin numbers_31
+  - first:
+      213: -3090940228380266743
+    second: spin numbers_32
+  - first:
+      213: 3767707177453279003
+    second: spin numbers_33
+  - first:
+      213: 6647934018379290642
+    second: spin numbers_34
+  - first:
+      213: 5960514075292148777
+    second: spin numbers_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spin numbers_0
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 329
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8dbd644d5cc6e270800000000000000
+      internalID: 8279529665919303052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_1
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 343
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9198c8a867a41920800000000000000
+      internalID: 2960174923039412639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_2
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 329
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79ac4de52971e040800000000000000
+      internalID: 4675151091989260670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_3
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 290
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db367d5cf4826520800000000000000
+      internalID: 2693861746555632599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_4
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 297
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96bb0f060305a2520800000000000000
+      internalID: 2678041097140222825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_5
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 310
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44682bc1143afd420800000000000000
+      internalID: 2657021805221545540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_6
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 297
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a285378d0daff39b0800000000000000
+      internalID: -5098080478268532694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_7
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 289
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21095832feab2120800000000000000
+      internalID: 2390196382600855854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_8
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 265
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5324dadae37d1e0800000000000000
+      internalID: -2173199379525913117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_9
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 281
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e080d3e734e061e20800000000000000
+      internalID: 3320857458275846158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_10
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 265
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06a3c4a4f4552c00800000000000000
+      internalID: 875199112306468364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_11
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 238
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb64932fd0bc7b3d0800000000000000
+      internalID: -3190858550209853761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_12
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 226
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65986fadea36ecfa0800000000000000
+      internalID: -5778571669220718250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_13
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 226
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910d466e14fb8b990800000000000000
+      internalID: -7369930500432670695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_14
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 240
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb4c64d6184d60a0800000000000000
+      internalID: -6886768992289272850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_15
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 177
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f58f0bd5c4ed190800000000000000
+      internalID: -7935821528095498381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_16
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 182
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baecf134c1da851f0800000000000000
+      internalID: -1055903775721533781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_17
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 185
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c871bf95bd9545350800000000000000
+      internalID: 6004523001834051468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_18
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 182
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8666f8a4721f2a0800000000000000
+      internalID: -6705535168991041351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_19
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 139
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11bc00cc55d6fd50800000000000000
+      internalID: 6770833684133884190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_20
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 150
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44f83beee5f55400800000000000000
+      internalID: 312426155669517387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_21
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 139
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d349033b49172a0800000000000000
+      internalID: -6741443669861843681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_22
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 120
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546e0920592575100800000000000000
+      internalID: 96636716958410309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_23
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 100
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766253cb60ac4d6c0800000000000000
+      internalID: -4119445628860946841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_24
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 108
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c6a21f0385d5280800000000000000
+      internalID: -9052982708717065067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_25
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 124
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b7e8d38c76d62060800000000000000
+      internalID: 6928460907032405940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_26
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 112
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12565a0a2327b5f20800000000000000
+      internalID: 3412446704432407841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_27
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 70
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca32749a3955a8f0800000000000000
+      internalID: -529919273012675891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_28
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 96
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83b9eea834e22f9a0800000000000000
+      internalID: -6200842869307172040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_29
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 94
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fafbfacb0e1a3010800000000000000
+      internalID: 1169280089255049969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_30
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 84
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e83b0db360b12ee0800000000000000
+      internalID: -1287554076031371031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_31
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 62
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc87151ebf8fbdc0800000000000000
+      internalID: -3621017528822166307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_32
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 63
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fed612d36ca15d0800000000000000
+      internalID: -3090940228380266743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_33
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 60
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17dac937b5994430800000000000000
+      internalID: 3767707177453279003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_34
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 30
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2189bb774c4324c50800000000000000
+      internalID: 6647934018379290642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin numbers_35
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 31
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9242188a8fff7b250800000000000000
+      internalID: 5960514075292148777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spin numbers_0: 8279529665919303052
+      spin numbers_1: 2960174923039412639
+      spin numbers_10: 875199112306468364
+      spin numbers_11: -3190858550209853761
+      spin numbers_12: -5778571669220718250
+      spin numbers_13: -7369930500432670695
+      spin numbers_14: -6886768992289272850
+      spin numbers_15: -7935821528095498381
+      spin numbers_16: -1055903775721533781
+      spin numbers_17: 6004523001834051468
+      spin numbers_18: -6705535168991041351
+      spin numbers_19: 6770833684133884190
+      spin numbers_2: 4675151091989260670
+      spin numbers_20: 312426155669517387
+      spin numbers_21: -6741443669861843681
+      spin numbers_22: 96636716958410309
+      spin numbers_23: -4119445628860946841
+      spin numbers_24: -9052982708717065067
+      spin numbers_25: 6928460907032405940
+      spin numbers_26: 3412446704432407841
+      spin numbers_27: -529919273012675891
+      spin numbers_28: -6200842869307172040
+      spin numbers_29: 1169280089255049969
+      spin numbers_3: 2693861746555632599
+      spin numbers_30: -1287554076031371031
+      spin numbers_31: -3621017528822166307
+      spin numbers_32: -3090940228380266743
+      spin numbers_33: 3767707177453279003
+      spin numbers_34: 6647934018379290642
+      spin numbers_35: 5960514075292148777
+      spin numbers_4: 2678041097140222825
+      spin numbers_5: 2657021805221545540
+      spin numbers_6: -5098080478268532694
+      spin numbers_7: 2390196382600855854
+      spin numbers_8: -2173199379525913117
+      spin numbers_9: 3320857458275846158
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
