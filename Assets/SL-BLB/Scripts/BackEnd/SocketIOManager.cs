@@ -212,11 +212,12 @@ public class SocketIOManager : MonoBehaviour
 
   private List<List<int>> GenerateRandomMatrix(GameConfig gameConfig)
   {
-    // The opening grid uses ordinary symbols. The server supplies the actual spin results.
+    // Open each reel as symbol, blank, symbol. The server supplies the actual spin results.
+    const int blankSymbolId = 0;
     var symbolIds = new List<int>();
     foreach (var symbol in gameConfig.symbols)
     {
-      if (symbol.id != gameConfig.bonusWheel.symbolId)
+      if (symbol.id != blankSymbolId && symbol.id != gameConfig.bonusWheel.symbolId)
       {
         symbolIds.Add(symbol.id);
       }
@@ -224,7 +225,7 @@ public class SocketIOManager : MonoBehaviour
 
     if (symbolIds.Count == 0)
     {
-      throw new InvalidOperationException("Blazing Bull init requires a non-bonus symbol for the opening grid.");
+      throw new InvalidOperationException("Blazing Bull init requires a regular symbol for the opening grid.");
     }
 
     var matrix = new List<List<int>>(gameConfig.reelCount);
@@ -233,7 +234,7 @@ public class SocketIOManager : MonoBehaviour
       var column = new List<int>(gameConfig.rowCount);
       for (int row = 0; row < gameConfig.rowCount; row++)
       {
-        column.Add(symbolIds[UnityEngine.Random.Range(0, symbolIds.Count)]);
+        column.Add(row % 2 == 0 ? symbolIds[UnityEngine.Random.Range(0, symbolIds.Count)] : blankSymbolId);
       }
       matrix.Add(column);
     }

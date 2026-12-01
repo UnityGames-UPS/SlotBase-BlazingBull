@@ -24,6 +24,12 @@ public class SlotView : MonoBehaviour
     [SerializeField] private Sprite blbSpriteBarDouble;        // ID 10
     [SerializeField] private Sprite blbSpriteSpin;             // ID 11
 
+    [Header("Blazing Bull Symbol Sizes")]
+    [Tooltip("Square image size for the regular reel symbols, in canvas units.")]
+    [SerializeField] private float blbSymbolSize = 300f;
+    [Tooltip("Bull SPIN uses the larger size shown in the landscape reference.")]
+    [SerializeField] private float blbSpinSymbolSize = 366f;
+
     [Header("Legacy CNY Symbol Sprites")]
     [SerializeField] private Sprite spriteLantern;           // ID: 0
     [SerializeField] private Sprite spriteHammer;            // ID: 1
@@ -57,6 +63,7 @@ public class SlotView : MonoBehaviour
     [SerializeField] private List<ReelImages> reelImagesList;
 
     [Header("Spin Settings")]
+    [Tooltip("Distance of one scroll step. Match the spacing between adjacent reel icon centers.")]
     [SerializeField] private float symbolHeight = 100f;
     [SerializeField] private float spinSpeed = 2000f;
     [SerializeField] private float reelStartStagger = 0.08f;
@@ -124,6 +131,7 @@ public class SlotView : MonoBehaviour
     // The two buffer images above the visible rows occupy indices 0 and 1.
     private const int FirstVisibleImageIndex = 2;
     private const int ImagesPerReel = 7;
+    private const int BlbBlankSymbolId = 0;
 
     private void Awake()
     {
@@ -353,18 +361,30 @@ public class SlotView : MonoBehaviour
             int imageIndex = FirstVisibleImageIndex + row;
             if (imageIndex < reel.images.Count)
             {
-                SetSymbolImage(reel.images[imageIndex], GetSymbolSprite(visibleSymbolIds[row]));
+                SetSymbolImage(reel.images[imageIndex], GetSymbolSprite(visibleSymbolIds[row]), isPayingRow: true);
             }
         }
 
-        for (int i = 0; i < FirstVisibleImageIndex; i++)
+        if (UsesBlbSymbols)
         {
-            SetSymbolImage(reel.images[i], GetFillerSprite());
+            // Continue the pattern outward from the first and last visible symbols.
+            int lastVisibleImageIndex = FirstVisibleImageIndex + rowCount - 1;
+            FillBlbBuffer(reel.images, FirstVisibleImageIndex, -1, visibleSymbolIds[0] == BlbBlankSymbolId);
+            FillBlbBuffer(reel.images, lastVisibleImageIndex, 1, visibleSymbolIds[rowCount - 1] == BlbBlankSymbolId);
+            SetBlbBufferVisible(reel.images, rowCount, false);
         }
-
-        for (int i = FirstVisibleImageIndex + rowCount; i < reel.images.Count; i++)
+        else
         {
-            SetSymbolImage(reel.images[i], GetFillerSprite());
+            // Legacy CNY buffers use random filler on both sides.
+            for (int i = 0; i < FirstVisibleImageIndex; i++)
+            {
+                SetSymbolImage(reel.images[i], GetFillerSprite());
+            }
+
+            for (int i = FirstVisibleImageIndex + rowCount; i < reel.images.Count; i++)
+            {
+                SetSymbolImage(reel.images[i], GetFillerSprite());
+            }
         }
 
         if (isInitial && reelTransforms[columnIndex] != null)
@@ -377,17 +397,52 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private static void SetSymbolImage(Image image, Sprite sprite)
+    private void FillBlbBuffer(List<Image> images, int edgeIndex, int step, bool previousWasBlank)
+    {
+        Sprite blankSprite = GetSymbolSprite(BlbBlankSymbolId);
+        for (int i = edgeIndex + step; i >= 0 && i < images.Count; i += step)
+        {
+            bool isBlank = !previousWasBlank;
+            SetSymbolImage(images[i], isBlank ? blankSprite : GetFillerSprite());
+            previousWasBlank = isBlank;
+        }
+    }
+
+    private static void SetBlbBufferVisible(List<Image> images, int rowCount, bool visible)
+    {
+        // At the tighter pitch, buffer icons can sit partly inside the mask while the reel rests.
+        int endOfVisibleRows = FirstVisibleImageIndex + rowCount;
+        for (int i = 0; i < images.Count; i++)
+        {
+            if (i >= FirstVisibleImageIndex && i < endOfVisibleRows) continue;
+
+            Image image = images[i];
+            image.canvasRenderer.SetAlpha(visible && image.sprite != null ? 1f : 0f);
+        }
+    }
+
+    private void SetSymbolImage(Image image, Sprite sprite, bool isPayingRow = false)
     {
         image.sprite = sprite;
-        // Suppress the default Image quad for a blank while keeping the cell clickable.
+        // Suppress the default Image quad if a sprite assignment is missing.
         image.canvasRenderer.SetAlpha(sprite == null ? 0f : 1f);
+
+        if (UsesBlbSymbols)
+        {
+            // Resize with the sprite so Bull SPIN keeps its larger artwork as it moves between rows.
+            float symbolSize = sprite != null && sprite == blbSpriteSpin ? blbSpinSymbolSize : blbSymbolSize;
+            image.rectTransform.sizeDelta = Vector2.one * symbolSize;
+
+            // The rectangles overlap adjacent blanks, so only real symbols in visible rows receive clicks.
+            image.raycastTarget = isPayingRow && sprite != null && sprite != blbSpriteBlank;
+        }
     }
 
     private Sprite GetFillerSprite()
     {
-        // BLB IDs 0–10 are ordinary symbols. ID 11 is the bonus SPIN symbol.
-        return GetSymbolSprite(Random.Range(0, UsesBlbSymbols ? 11 : 10));
+        // BLB IDs 1–10 are regular filler. The buffer inserts blank ID 0 separately.
+        int symbolId = UsesBlbSymbols ? Random.Range(1, 11) : Random.Range(0, 10);
+        return GetSymbolSprite(symbolId);
     }
 
     private Sprite GetSymbolSprite(int symbolId)
@@ -404,7 +459,7 @@ public class SlotView : MonoBehaviour
         }
 
         // A missing optional BLB blank sprite is represented by a hidden image.
-        if (UsesBlbSymbols && symbolId == 0) return symbolSprites[0];
+        if (UsesBlbSymbols && symbolId == BlbBlankSymbolId) return symbolSprites[BlbBlankSymbolId];
 
         if (symbolId < 0 || symbolId >= symbolSprites.Length)
         {
@@ -458,6 +513,13 @@ public class SlotView : MonoBehaviour
         if (delay > 0)
         {
             startSequence.AppendInterval(delay);
+        }
+
+        if (UsesBlbSymbols)
+        {
+            // Reveal each reel's buffer only when that reel starts moving.
+            startSequence.AppendCallback(() =>
+                SetBlbBufferVisible(reelImagesList[columnIndex].images, gameManager.gameConfig.rowCount, true));
         }
 
         startSequence.Append(
@@ -532,12 +594,19 @@ public class SlotView : MonoBehaviour
         var reel = reelImagesList[columnIndex];
         if (reel.images == null || reel.images.Count != 7) return;
 
+        // The old top image moves to index 1. Insert its opposite at the new top for BLB.
+        bool useBlbSymbols = UsesBlbSymbols;
+        Sprite blankSprite = useBlbSymbols ? GetSymbolSprite(BlbBlankSymbolId) : null;
+        Sprite nextSprite = useBlbSymbols && reel.images[0].sprite != blankSprite ? blankSprite : GetFillerSprite();
+
+        int endOfPayingRows = FirstVisibleImageIndex + (gameManager?.gameConfig?.rowCount ?? 3);
         for (int i = 6; i > 0; i--)
         {
-            SetSymbolImage(reel.images[i], reel.images[i - 1].sprite);
+            bool isPayingRow = i >= FirstVisibleImageIndex && i < endOfPayingRows;
+            SetSymbolImage(reel.images[i], reel.images[i - 1].sprite, isPayingRow);
         }
 
-        SetSymbolImage(reel.images[0], GetFillerSprite());
+        SetSymbolImage(reel.images[0], nextSprite);
     }
 
     #endregion
