@@ -6482,7 +6482,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 274675662}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
   m_Name: 
@@ -22030,7 +22030,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &811885254
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24069,6 +24069,16 @@ MonoBehaviour:
   guideBackButton: {fileID: 1776222427}
   guideOpenButtonPortrait: {fileID: 593848524}
   totalLineCountText: {fileID: 731576410}
+  blbRedSevenPayout: {fileID: 898481961}
+  blbGreenSevenPayout: {fileID: 62776106}
+  blbBlueSevenPayout: {fileID: 1987574322}
+  blbAnySevenPayout: {fileID: 2122987888}
+  blbBarPayout: {fileID: 2097597727}
+  blbFiveBarPayout: {fileID: 483487407}
+  blbAnyBarPayout: {fileID: 2142152814}
+  blbAnyMixedPayout: {fileID: 983635535}
+  blbOneSpinPayout: {fileID: 1978398372}
+  blbTwoSpinsPayout: {fileID: 829580900}
   ruleSymbol0Text: {fileID: 425724340}
   ruleSymbol1Text: {fileID: 189981508}
   ruleSymbol2Text: {fileID: 489106072}
@@ -31839,6 +31849,7 @@ MonoBehaviour:
   popupManager: {fileID: 1363796882}
   slotView: {fileID: 1483144622}
   wheelController: {fileID: 2009160870}
+  blbWheelController: {fileID: 2009036656}
   normalSpinDuration: 2.5
   turboSpinDuration: 1.5
   quickSpinCycleDuration: 0.5
@@ -32960,7 +32971,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: 5bd9c3cc0acd41308025153a008d04c1
+  testToken: 36289fa53a7847149c7281096929a8ea
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -37919,6 +37930,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotView
   gameManager: {fileID: 1206269883}
+  blbSpriteBlank: {fileID: 0}
+  blbSpriteSevenRed: {fileID: 21300000, guid: eaa189adea2519640adb1dfca6f07e07, type: 3}
+  blbSpriteSevenRedDouble: {fileID: 21300000, guid: 974037bad959a214b8da8013b5f24c36, type: 3}
+  blbSpriteSevenGreen: {fileID: 21300000, guid: 523e574f36c60cd429fa82a66949f032, type: 3}
+  blbSpriteSevenGreenDouble: {fileID: 21300000, guid: bcce8d31828f1dd45bfdf49a2ae4c7c9, type: 3}
+  blbSpriteSevenBlue: {fileID: 21300000, guid: a8bb3e6d57d34ea45b273825d5bf044e, type: 3}
+  blbSpriteSevenBlueDouble: {fileID: 21300000, guid: b5f06b64d0e0af34192b62e8a0941712, type: 3}
+  blbSpriteBar5: {fileID: 21300000, guid: f71c7f43cbc9f4248aee2a963dd4a603, type: 3}
+  blbSpriteBar5Double: {fileID: 21300000, guid: e61a6034fdb43c541a44be1ead3467ac, type: 3}
+  blbSpriteBar: {fileID: 21300000, guid: b50d1ed1f5995fb409df7f29998ebbbf, type: 3}
+  blbSpriteBarDouble: {fileID: 21300000, guid: 9ff0e989655e6c240aaccee63e686fe5, type: 3}
+  blbSpriteSpin: {fileID: 21300000, guid: 34722da6853cba04d9da837bc90fef02, type: 3}
   spriteLantern: {fileID: 21300000, guid: a6cdb89dee6f24984ab9cc393981c8e1, type: 3}
   spriteHammer: {fileID: 21300000, guid: 847deef0abfb34c3a896ccea0c524bb8, type: 3}
   spriteMoneyPouch: {fileID: 21300000, guid: f8e1c8284f0cf49409f38eab62ea9c64, type: 3}
@@ -48195,7 +48218,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1875882188}
   m_Layer: 5
-  m_Name: TextObject (2)
+  m_Name: SpinInfo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

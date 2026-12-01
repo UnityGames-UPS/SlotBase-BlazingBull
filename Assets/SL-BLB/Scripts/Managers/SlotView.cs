@@ -9,7 +9,22 @@ public class SlotView : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameManager gameManager;
 
-    [Header("Symbol Sprites - Assign by Name")]
+    [Header("Blazing Bull Symbol Sprites")]
+    [Tooltip("Optional transparent sprite for ID 0. The image is hidden when left empty.")]
+    [SerializeField] private Sprite blbSpriteBlank;
+    [SerializeField] private Sprite blbSpriteSevenRed;         // ID 1
+    [SerializeField] private Sprite blbSpriteSevenRedDouble;   // ID 2
+    [SerializeField] private Sprite blbSpriteSevenGreen;       // ID 3
+    [SerializeField] private Sprite blbSpriteSevenGreenDouble; // ID 4
+    [SerializeField] private Sprite blbSpriteSevenBlue;        // ID 5
+    [SerializeField] private Sprite blbSpriteSevenBlueDouble;  // ID 6
+    [SerializeField] private Sprite blbSpriteBar5;             // ID 7
+    [SerializeField] private Sprite blbSpriteBar5Double;       // ID 8
+    [SerializeField] private Sprite blbSpriteBar;              // ID 9
+    [SerializeField] private Sprite blbSpriteBarDouble;        // ID 10
+    [SerializeField] private Sprite blbSpriteSpin;             // ID 11
+
+    [Header("Legacy CNY Symbol Sprites")]
     [SerializeField] private Sprite spriteLantern;           // ID: 0
     [SerializeField] private Sprite spriteHammer;            // ID: 1
     [SerializeField] private Sprite spriteMoneyPouch;         // ID: 2
@@ -26,8 +41,9 @@ public class SlotView : MonoBehaviour
 
     // Internal array built from named sprites
     private Sprite[] symbolSprites;
+    private bool UsesBlbSymbols => gameManager?.gameConfig?.bonusWheel != null;
 
-    [Header("Win Animation Sprite Arrays")]
+    [Header("Legacy CNY Win Animation Sprites")]
     [Tooltip("Animation sprite arrays for symbols. USpin = ID 11")]
     [SerializeField] private List<Sprite> animSpritesUSpin;           // ID: 11
 
@@ -105,6 +121,10 @@ public class SlotView : MonoBehaviour
 
     #region Initialization
 
+    // The two buffer images above the visible rows occupy indices 0 and 1.
+    private const int FirstVisibleImageIndex = 2;
+    private const int ImagesPerReel = 7;
+
     private void Awake()
     {
         BuildSymbolSpriteArray();
@@ -118,7 +138,6 @@ public class SlotView : MonoBehaviour
             BuildSymbolSpriteArray();
         }
         DisableAllOverlays();
-        SetupSymbolButtons();
     }
 
     private void DisableAllOverlays()
@@ -129,28 +148,20 @@ public class SlotView : MonoBehaviour
         if (symbolInfoCard) symbolInfoCard.HideCard();
     }
 
-    private void SetupSymbolButtons()
+    private void SetupSymbolButtons(int reelCount, int rowCount)
     {
-        if (reelImagesList == null) return;
-        for (int col = 0; col < reelImagesList.Count; col++)
+        for (int col = 0; col < reelCount; col++)
         {
-            var reel = reelImagesList[col];
-            if (reel == null || reel.images == null) continue;
-            int visibleStartIndex = 2;
-            int rowCount = 3;
+            var images = reelImagesList[col].images;
             for (int row = 0; row < rowCount; row++)
             {
-                int imageIndex = visibleStartIndex + row;
-                if (imageIndex < reel.images.Count && reel.images[imageIndex] != null)
+                Image image = images[FirstVisibleImageIndex + row];
+                SymbolButtonHandler button = image.GetComponent<SymbolButtonHandler>();
+                if (button == null)
                 {
-                    Image img = reel.images[imageIndex];
-                    SymbolButtonHandler btnHandler = img.GetComponent<SymbolButtonHandler>();
-                    if (btnHandler == null)
-                    {
-                        btnHandler = img.gameObject.AddComponent<SymbolButtonHandler>();
-                    }
-                    btnHandler.Init(col, row, this);
+                    button = image.gameObject.AddComponent<SymbolButtonHandler>();
                 }
+                button.Init(col, row, this);
             }
         }
     }
@@ -203,24 +214,34 @@ public class SlotView : MonoBehaviour
 
     private void BuildSymbolSpriteArray()
     {
-        // Build the symbol sprite array from named sprite fields
-        symbolSprites = new Sprite[13];
-        symbolSprites[0] = spriteLantern;
-        symbolSprites[1] = spriteHammer;
-        symbolSprites[2] = spriteMoneyPouch;
-        symbolSprites[3] = spriteCoin;
-        symbolSprites[4] = spriteA;
-        symbolSprites[5] = spriteK;
-        symbolSprites[6] = spriteQ;
-        symbolSprites[7] = spriteJ;
-        symbolSprites[8] = spriteTen;
-        symbolSprites[9] = spriteNine;
-        symbolSprites[10] = spriteWild;
-        symbolSprites[11] = spriteUSpin;
-        symbolSprites[12] = spriteMoneyBag;
+        // The array index is the server symbol ID for the selected game.
+        bool useBlbSymbols = UsesBlbSymbols;
+        if (useBlbSymbols)
+        {
+            symbolSprites = new[]
+            {
+                blbSpriteBlank,
+                blbSpriteSevenRed, blbSpriteSevenRedDouble,
+                blbSpriteSevenGreen, blbSpriteSevenGreenDouble,
+                blbSpriteSevenBlue, blbSpriteSevenBlueDouble,
+                blbSpriteBar5, blbSpriteBar5Double,
+                blbSpriteBar, blbSpriteBarDouble,
+                blbSpriteSpin
+            };
+        }
+        else
+        {
+            // Legacy CNY sprite order.
+            symbolSprites = new[]
+            {
+                spriteLantern, spriteHammer, spriteMoneyPouch, spriteCoin,
+                spriteA, spriteK, spriteQ, spriteJ, spriteTen, spriteNine,
+                spriteWild, spriteUSpin, spriteMoneyBag
+            };
+        }
 
-        // Validate
-        for (int i = 0; i < symbolSprites.Length; i++)
+        // BLB ID 0 can render as a blank without a sprite asset.
+        for (int i = useBlbSymbols ? 1 : 0; i < symbolSprites.Length; i++)
         {
             if (symbolSprites[i] == null)
             {
@@ -239,35 +260,61 @@ public class SlotView : MonoBehaviour
         cycleDistance = symbolHeight;
         middlePosition = 0f;
 
-        int rowCount = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
+        int reelCount = gameManager?.gameConfig?.reelCount ?? reelTransforms?.Length ?? 0;
+        int rowCount = gameManager?.gameConfig?.rowCount ?? 3;
 
-        currentDisplayMatrix = new List<List<int>>();
-        for (int col = 0; col < 5; col++)
+        currentDisplayMatrix = new List<List<int>>(reelCount);
+        for (int col = 0; col < reelCount; col++)
         {
-            var defaultCol = new List<int>();
-            for (int r = 0; r < rowCount; r++)
-            {
-                defaultCol.Add(0);
-            }
-            currentDisplayMatrix.Add(defaultCol);
+            currentDisplayMatrix.Add(new List<int>(new int[rowCount]));
+        }
+        ResetReelCycleCounts(reelCount);
+    }
+
+    private void ResetReelCycleCounts(int reelCount)
+    {
+        reelCycleCount.Clear();
+        for (int col = 0; col < reelCount; col++)
+        {
             reelCycleCount.Add(0);
         }
     }
 
     internal void SetInitialMatrix(List<List<int>> matrix)
     {
-        if (matrix == null || matrix.Count != 5) return;
+        var config = gameManager?.gameConfig;
+        int reelCount = config?.reelCount ?? reelCycleCount.Count;
+        int rowCount = config?.rowCount ?? 3;
 
-        int rowCount = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
-
-        for (int col = 0; col < 5; col++)
+        if (reelCount <= 0 || rowCount <= 0 || rowCount > ImagesPerReel - FirstVisibleImageIndex ||
+            matrix?.Count != reelCount || reelTransforms == null || reelTransforms.Length < reelCount ||
+            reelImagesList == null || reelImagesList.Count < reelCount)
         {
-            if (matrix[col].Count != rowCount) return;
+            Debug.LogError($"[SlotView] Opening grid requires {reelCount} reels and {rowCount} visible rows.");
+            return;
         }
 
-        currentDisplayMatrix = matrix;
+        // Validate the left-to-right reel bindings before applying any symbols.
+        for (int col = 0; col < reelCount; col++)
+        {
+            var reel = reelTransforms[col];
+            var images = reelImagesList[col]?.images;
+            if (matrix[col]?.Count != rowCount || reel == null || images?.Count != ImagesPerReel ||
+                images.Exists(image => image == null || !image.transform.IsChildOf(reel)))
+            {
+                Debug.LogError($"[SlotView] Opening grid column {col} must match its reel and seven image bindings.");
+                return;
+            }
+        }
 
-        for (int col = 0; col < 5; col++)
+        // The server config is available now, so select the matching sprite map.
+        BuildSymbolSpriteArray();
+        currentDisplayMatrix = matrix;
+        ResetReelCycleCounts(reelCount);
+
+        // Initialize button tint before applying the opening symbols and blank alpha.
+        SetupSymbolButtons(reelCount, rowCount);
+        for (int col = 0; col < reelCount; col++)
         {
             SetReelSymbols(col, matrix[col], true);
         }
@@ -301,25 +348,23 @@ public class SlotView : MonoBehaviour
             return;
         }
 
-        int visibleStartIndex = 2;
         for (int row = 0; row < rowCount; row++)
         {
-            int imageIndex = visibleStartIndex + row;
+            int imageIndex = FirstVisibleImageIndex + row;
             if (imageIndex < reel.images.Count)
             {
-                int symbolId = visibleSymbolIds[row];
-                reel.images[imageIndex].sprite = GetSymbolSprite(symbolId);
+                SetSymbolImage(reel.images[imageIndex], GetSymbolSprite(visibleSymbolIds[row]));
             }
         }
 
-        for (int i = 0; i < visibleStartIndex; i++)
+        for (int i = 0; i < FirstVisibleImageIndex; i++)
         {
-            reel.images[i].sprite = GetSymbolSprite(Random.Range(0, 10));
+            SetSymbolImage(reel.images[i], GetFillerSprite());
         }
 
-        for (int i = visibleStartIndex + rowCount; i < reel.images.Count; i++)
+        for (int i = FirstVisibleImageIndex + rowCount; i < reel.images.Count; i++)
         {
-            reel.images[i].sprite = GetSymbolSprite(Random.Range(0, 10));
+            SetSymbolImage(reel.images[i], GetFillerSprite());
         }
 
         if (isInitial && reelTransforms[columnIndex] != null)
@@ -330,6 +375,19 @@ public class SlotView : MonoBehaviour
                 0
             );
         }
+    }
+
+    private static void SetSymbolImage(Image image, Sprite sprite)
+    {
+        image.sprite = sprite;
+        // Suppress the default Image quad for a blank while keeping the cell clickable.
+        image.canvasRenderer.SetAlpha(sprite == null ? 0f : 1f);
+    }
+
+    private Sprite GetFillerSprite()
+    {
+        // BLB IDs 0–10 are ordinary symbols. ID 11 is the bonus SPIN symbol.
+        return GetSymbolSprite(Random.Range(0, UsesBlbSymbols ? 11 : 10));
     }
 
     private Sprite GetSymbolSprite(int symbolId)
@@ -345,7 +403,9 @@ public class SlotView : MonoBehaviour
             return null;
         }
 
-        // Validate symbolId range (0-12)
+        // A missing optional BLB blank sprite is represented by a hidden image.
+        if (UsesBlbSymbols && symbolId == 0) return symbolSprites[0];
+
         if (symbolId < 0 || symbolId >= symbolSprites.Length)
         {
             Debug.LogWarning($"[SlotView] Invalid symbolId {symbolId}, using default sprite 0. Total sprites: {symbolSprites.Length}");
@@ -381,7 +441,7 @@ public class SlotView : MonoBehaviour
             reelCycleCount[i] = 0;
         }
 
-        for (int col = 0; col < 5; col++)
+        for (int col = 0; col < reelCycleCount.Count; col++)
         {
             StartReelCycleWithDelay(col, col * reelStartStagger);
         }
@@ -474,10 +534,10 @@ public class SlotView : MonoBehaviour
 
         for (int i = 6; i > 0; i--)
         {
-            reel.images[i].sprite = reel.images[i - 1].sprite;
+            SetSymbolImage(reel.images[i], reel.images[i - 1].sprite);
         }
 
-        reel.images[0].sprite = GetSymbolSprite(Random.Range(0, 10));
+        SetSymbolImage(reel.images[0], GetFillerSprite());
     }
 
     #endregion
@@ -489,7 +549,7 @@ public class SlotView : MonoBehaviour
         if (!isSpinning)
         {
             currentDisplayMatrix = resultMatrix;
-            for (int col = 0; col < 5; col++)
+            for (int col = 0; col < reelCycleCount.Count; col++)
             {
                 SetReelSymbols(col, resultMatrix[col], false);
             }
@@ -507,7 +567,7 @@ public class SlotView : MonoBehaviour
         while (true)
         {
             bool allReelsReady = true;
-            for (int col = 0; col < 5; col++)
+            for (int col = 0; col < reelCycleCount.Count; col++)
             {
                 if (reelCycleCount[col] < minSpinCyclesBeforeStop)
                 {
@@ -522,20 +582,21 @@ public class SlotView : MonoBehaviour
 
         float stagger = isQuickStop ? quickStopStagger : reelStopStagger;
 
-        for (int col = 0; col < 5; col++)
+        for (int col = 0; col < reelCycleCount.Count; col++)
         {
             float delay = col * stagger;
             StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, isQuickStop));
         }
 
+        float lastReelDelay = (reelCycleCount.Count - 1) * stagger;
         float longestStopTime;
         if (isQuickStop)
         {
-            longestStopTime = (4 * stagger) + quickStopDuration;
+            longestStopTime = lastReelDelay + quickStopDuration;
         }
         else
         {
-            longestStopTime = (4 * stagger) + stopOvershootDuration + stopSettleDuration;
+            longestStopTime = lastReelDelay + stopOvershootDuration + stopSettleDuration;
         }
 
         yield return new WaitForSeconds(longestStopTime);
@@ -635,7 +696,7 @@ public class SlotView : MonoBehaviour
         if (!isSpinning)
         {
             currentDisplayMatrix = resultMatrix;
-            for (int col = 0; col < 5; col++)
+            for (int col = 0; col < reelCycleCount.Count; col++)
             {
                 if (col < reelTransforms.Length)
                 {
@@ -687,7 +748,7 @@ public class SlotView : MonoBehaviour
         int actualScatterId = gameManager?.gameConfig != null ? gameManager.gameConfig.scatterSymbolId : -1;
         if (actualScatterId < 0) return;
         
-        for (int col = 0; col < 5; col++)
+        for (int col = 0; col < reelCycleCount.Count && col < currentDisplayMatrix.Count; col++)
         {
             for (int row = 0; row < currentDisplayMatrix[col].Count; row++)
             {
@@ -714,7 +775,7 @@ public class SlotView : MonoBehaviour
         int completedCount = 0;
         int targetLoops = 2; // Exactly 2 loops of full animation
 
-        for (int col = 0; col < 5; col++)
+        for (int col = 0; col < reelCycleCount.Count; col++)
         {
             if (col >= currentDisplayMatrix.Count) continue;
             for (int row = 0; row < currentDisplayMatrix[col].Count; row++)
@@ -796,7 +857,7 @@ public class SlotView : MonoBehaviour
         KillWinTweens();
         AudioManager.Instance?.PlayWinLinePhase1Start();
 
-        for (int col = 0; col < 5; col++)
+        for (int col = 0; col < reelCycleCount.Count; col++)
         {
             if (col >= currentDisplayMatrix.Count) continue;
             for (int row = 0; row < currentDisplayMatrix[col].Count; row++)

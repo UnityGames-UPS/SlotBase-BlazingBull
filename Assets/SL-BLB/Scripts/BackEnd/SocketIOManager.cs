@@ -210,6 +210,36 @@ public class SocketIOManager : MonoBehaviour
     socketManager.Open();
   }
 
+  private List<List<int>> GenerateRandomMatrix(GameConfig gameConfig)
+  {
+    // The opening grid uses ordinary symbols. The server supplies the actual spin results.
+    var symbolIds = new List<int>();
+    foreach (var symbol in gameConfig.symbols)
+    {
+      if (symbol.id != gameConfig.bonusWheel.symbolId)
+      {
+        symbolIds.Add(symbol.id);
+      }
+    }
+
+    if (symbolIds.Count == 0)
+    {
+      throw new InvalidOperationException("Blazing Bull init requires a non-bonus symbol for the opening grid.");
+    }
+
+    var matrix = new List<List<int>>(gameConfig.reelCount);
+    for (int col = 0; col < gameConfig.reelCount; col++)
+    {
+      var column = new List<int>(gameConfig.rowCount);
+      for (int row = 0; row < gameConfig.rowCount; row++)
+      {
+        column.Add(symbolIds[UnityEngine.Random.Range(0, symbolIds.Count)]);
+      }
+      matrix.Add(column);
+    }
+    return matrix;
+  }
+
   #endregion
 
   #region Socket Events
@@ -312,11 +342,9 @@ public class SocketIOManager : MonoBehaviour
     try
     {
       var initData = JsonConvert.DeserializeObject<InitData>(jsonData);
-      var gameConfig = InitDataConverter.ConvertToGameConfig(initData);
+      var gameConfig = InitDataConverter.ConvertBlbGameConfig(initData);
       var playerData = InitDataConverter.ConvertToPlayerData(initData.player);
-      var initialMatrix = GenerateRandomMatrix(gameConfig.rowCount);
-
-      isInitialized = true;
+      var initialMatrix = GenerateRandomMatrix(gameConfig);
 
       gameManager.OnInitDataReceived(gameConfig, playerData, initialMatrix);
 
@@ -325,6 +353,8 @@ public class SocketIOManager : MonoBehaviour
         uiManager.UpdateJackpotDisplay(initData.jackpotData.values);
       }
 
+      // Mark startup ready after handing off the config and updating the jackpots.
+      isInitialized = true;
       if (RaycastBlocker) RaycastBlocker.SetActive(false);
 
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -687,20 +717,6 @@ public class SocketIOManager : MonoBehaviour
   }
 
   #endregion
-  private List<List<int>> GenerateRandomMatrix(int rowCount)
-  {
-    var matrix = new List<List<int>>();
-    for (int col = 0; col < 5; col++)
-    {
-      var column = new List<int>();
-      for (int row = 0; row < rowCount; row++)
-      {
-        column.Add(UnityEngine.Random.Range(0, 10));
-      }
-      matrix.Add(column);
-    }
-    return matrix;
-  }
 }
 
 

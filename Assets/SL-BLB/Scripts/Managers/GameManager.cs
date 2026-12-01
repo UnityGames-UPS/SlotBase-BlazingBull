@@ -9,7 +9,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] internal UIManager uiManager;
     [SerializeField] private PopupManager popupManager;
     [SerializeField] private SlotView slotView;
-    [SerializeField] internal WheelSpinController wheelController;
+    [SerializeField] internal WheelSpinController wheelController; // Legacy CNY init reference.
+    [SerializeField] private WheelSpinController blbWheelController;
 
     [Header("Spin Settings")]
     [SerializeField] private float normalSpinDuration = 3.5f;
@@ -72,7 +73,19 @@ public class GameManager : MonoBehaviour
             slotView.SetInitialMatrix(initialMatrix);
         }
 
-        if (wheelController != null && gameConfig.uSpinSegments != null)
+        // Apply the init labels to the BLB wheel even while its screen is inactive.
+        if (gameConfig.bonusWheel != null)
+        {
+            if (blbWheelController != null)
+            {
+                blbWheelController.ApplyBlbSegments(gameConfig.bonusWheel.segments);
+            }
+            else
+            {
+                Debug.LogWarning("[GameManager] BLB bonus wheel controller is not assigned.", this);
+            }
+        }
+        else if (wheelController != null && gameConfig.uSpinSegments != null)
         {
             wheelController.OverrideSegmentsWithData(gameConfig.uSpinSegments);
         }
@@ -773,8 +786,31 @@ public class GameManager : MonoBehaviour
 
     internal double GetTotalPay()
     {
+        // BLB provides the total stake at the same index as the line bet.
+        if (gameConfig?.totalBets != null)
+        {
+            return gameConfig.totalBets[currentBetIndex];
+        }
+
+        // Legacy CNY configs derive the stake from the bet and credit divisor.
         double divisor = (gameConfig != null && gameConfig.creditDivisor > 0) ? gameConfig.creditDivisor : 25;
         return currentBetAmount * divisor;
+    }
+
+    /// <summary>
+    /// Calculates the displayed BLB payout for one qualifying line at the selected line bet.
+    /// </summary>
+    internal bool TryGetLinePayout(string payoutKey, out double payout)
+    {
+        payout = 0;
+        if (string.IsNullOrEmpty(payoutKey) || gameConfig?.payMultipliers == null ||
+            !gameConfig.payMultipliers.TryGetValue(payoutKey, out double multiplier))
+        {
+            return false;
+        }
+
+        payout = currentBetAmount * multiplier;
+        return true;
     }
 
     internal bool CanAffordBet()

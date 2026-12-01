@@ -20,6 +20,9 @@ public class WheelSegmentData
     
     [HideInInspector] public double assignedValue;
     public int serverIndex = -1;
+
+    // BLB supplies the label at runtime. Keep it for subsequent layout refreshes.
+    [NonSerialized] internal string blbLabel;
 }
 
 public class WheelSpinController : MonoBehaviour
@@ -64,6 +67,47 @@ public class WheelSpinController : MonoBehaviour
         segmentAngle = 360f / segmentCount;
     }
 
+    #region Segment Configuration
+
+    /// <summary>
+    /// Applies BLB init data to the wheel's clockwise segment list.
+    /// </summary>
+    internal bool ApplyBlbSegments(IReadOnlyList<BlbWheelSegment> serverSegments)
+    {
+        int segmentCount = segments?.Count ?? 0;
+        if (segmentCount == 0 || serverSegments?.Count != segmentCount)
+        {
+            Debug.LogWarning($"[WheelSpin] BLB init supplied {serverSegments?.Count ?? 0} segments for {segmentCount} wheel slots.", this);
+            return false;
+        }
+
+        // Validate all slots before applying any values so the wheel stays intact on bad input.
+        for (int i = 0; i < segmentCount; i++)
+        {
+            var serverSegment = serverSegments[i];
+            if (serverSegment == null || string.IsNullOrWhiteSpace(serverSegment.label) || segments[i]?.valueText == null)
+            {
+                Debug.LogWarning($"[WheelSpin] BLB segment {i} requires a server label and a wheel text reference.", this);
+                return false;
+            }
+        }
+
+        // Keep repeated multipliers in their original slots.
+        for (int i = 0; i < segmentCount; i++)
+        {
+            var localSegment = segments[i];
+            var serverSegment = serverSegments[i];
+            localSegment.type = WheelSegmentType.Multiplier;
+            localSegment.assignedValue = serverSegment.multiplier;
+            localSegment.blbLabel = serverSegment.label;
+        }
+
+        Initialize(segmentCount);
+        SetupSegmentTexts();
+        return true;
+    }
+
+    // Legacy CNY init data includes explicit slice indices and free-game awards.
     public void OverrideSegmentsWithData(List<USpinSegment> serverSegments)
     {
         if (serverSegments == null || segments == null) return;
@@ -74,6 +118,7 @@ public class WheelSpinController : MonoBehaviour
             {
                 var localSeg = segments[serverSeg.sliceIndex];
                 localSeg.serverIndex = serverSeg.sliceIndex;
+                localSeg.blbLabel = null;
                 
                 if (serverSeg.type == "MULTIPLIER")
                 {
@@ -104,8 +149,12 @@ public class WheelSpinController : MonoBehaviour
             var segment = segments[i];
             if (segment.valueText == null) continue;
             
-            // Format text
-            if (segment.type == WheelSegmentType.Multiplier)
+            // BLB labels keep the server's casing and the wheel's stacked text layout.
+            if (segment.blbLabel != null)
+            {
+                segment.valueText.text = string.Join("\n", segment.blbLabel.ToCharArray());
+            }
+            else if (segment.type == WheelSegmentType.Multiplier)
             {
                 string valStr = "";
                 if (segment.assignedValue > 0)
@@ -140,6 +189,8 @@ public class WheelSpinController : MonoBehaviour
             segment.valueText.rectTransform.localRotation = Quaternion.Euler(0, 0, zRot);
         }
     }
+
+    #endregion
 
     internal void SpinToIndex(int targetIndex, Action onComplete = null)
     {

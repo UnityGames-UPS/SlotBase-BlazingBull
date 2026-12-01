@@ -44,8 +44,12 @@ public class ServerGameData
 {
     public List<List<int>> lines;
     public List<double> bets;
-    public double creditDivisor = 25;
+    public double creditDivisor = 5;
     public int totalLines;
+
+    // Blazing Bull uses the same bet index in both lists.
+    public List<double> lineBets;
+    public List<double> totalBets;
 }
 
 [Serializable]
@@ -57,6 +61,36 @@ public class ServerFeatures
     public int betMultiplier;
     public int maxWinMultiplier;
     public int minWinMultiplier;
+
+    // Blazing Bull init features.
+    [JsonProperty("double")]
+    public BlbDoubleFeature doubleFeature;
+    public Dictionary<string, double> pays;
+    public BlbBonusWheelFeature bonusWheel;
+}
+
+[Serializable]
+public class BlbDoubleFeature
+{
+    public double factor;
+}
+
+[Serializable]
+public class BlbBonusWheelFeature
+{
+    public int symbolId;
+    public int minOnPayline;
+    public bool prizesKnown;
+
+    // Keep payload order because repeated multipliers occupy separate slices.
+    public List<BlbWheelSegment> segments;
+}
+
+[Serializable]
+public class BlbWheelSegment
+{
+    public double multiplier;
+    public string label;
 }
 
 [Serializable]
@@ -124,6 +158,11 @@ public class ServerSymbolInfo
     public List<double> payout;
     public string description;
     public int minMatch;
+
+    // Blazing Bull paytable metadata.
+    public string group;
+    public string kind;
+    public bool doubled;
 }
 
 
@@ -296,8 +335,14 @@ public class GameConfig
     public int initialFreeSpins = 12;
     public ExtraSpinsData extraSpinsData; // Keep to avoid compilation error in UI
 
-    // uSpin
+    // Legacy CNY wheel configuration.
     public List<USpinSegment> uSpinSegments;
+
+    // Blazing Bull init configuration. availableBets holds the per-line bets.
+    public List<double> totalBets;
+    public double doubleFactor;
+    public Dictionary<string, double> payMultipliers;
+    public BlbBonusWheelFeature bonusWheel;
 }
 
 [Serializable]
@@ -310,6 +355,12 @@ public class SymbolInfo
     public bool isScatter;
     public int wildMultiplier = 1;
     public int minMatch;
+
+    // Blazing Bull rules and symbol card content.
+    public string group;
+    public string kind;
+    public bool doubled;
+    public string description;
 }
 
 #endregion
@@ -470,6 +521,7 @@ public enum WinPopupType
 /// </summary>
 public static class InitDataConverter
 {
+    // Legacy CNY init mapping retained during the Blazing Bull migration.
     internal static GameConfig ConvertToGameConfig(InitData serverData)
     {
         var config = new GameConfig
@@ -536,6 +588,80 @@ public static class InitDataConverter
         }
 
         return config;
+    }
+
+    /// <summary>
+    /// Converts the Blazing Bull game:init payload to the client configuration.
+    /// </summary>
+    internal static GameConfig ConvertBlbGameConfig(InitData serverData)
+    {
+        if (serverData == null) throw new ArgumentNullException(nameof(serverData));
+
+        const int rowsPerReel = 3;
+        var game = serverData.gameData;
+        var features = serverData.features;
+        var symbols = serverData.uiData?.paylines?.symbols;
+        var wheel = features?.bonusWheel;
+
+        if (game?.lines == null || game.lines.Count == 0 || game.lines.Count != game.totalLines)
+        {
+            throw new ArgumentException("Blazing Bull init requires paylines matching totalLines.", nameof(serverData));
+        }
+
+        // Each payline specifies one row index per reel.
+        int reelCount = game.lines[0]?.Count ?? 0;
+        if (reelCount == 0 || game.lines.Any(line =>
+            line == null || line.Count != reelCount || line.Any(row => row < 0 || row >= rowsPerReel)))
+        {
+            throw new ArgumentException("Blazing Bull paylines must have consistent reel counts and valid row indices.", nameof(serverData));
+        }
+
+        // The controls and total stake both use the selected bet index.
+        if (game.lineBets == null || game.totalBets == null ||
+            game.lineBets.Count == 0 || game.lineBets.Count != game.totalBets.Count)
+        {
+            throw new ArgumentException("Blazing Bull init requires paired lineBets and totalBets.", nameof(serverData));
+        }
+
+        if (symbols == null || symbols.Count == 0 || symbols.Any(symbol => symbol == null))
+        {
+            throw new ArgumentException("Blazing Bull init requires symbol metadata.", nameof(serverData));
+        }
+
+        if (wheel?.segments == null || wheel.segments.Count == 0)
+        {
+            throw new ArgumentException("Blazing Bull init requires bonus wheel segments.", nameof(serverData));
+        }
+
+        return new GameConfig
+        {
+            reelCount = reelCount,
+            rowCount = rowsPerReel,
+            symbolCount = symbols.Count,
+            paylineCount = game.totalLines,
+            paylines = game.lines,
+            availableBets = game.lineBets,
+            totalBets = game.totalBets,
+            creditDivisor = game.creditDivisor,
+            doubleFactor = features.doubleFeature?.factor ?? 1,
+            payMultipliers = features.pays,
+            bonusWheel = wheel,
+
+            // BLB has no wild. The existing bonus visual hook uses the SPIN symbol ID.
+            wildSymbolId = -1,
+            scatterSymbolId = wheel.symbolId,
+            initialFreeSpins = 0,
+
+            symbols = symbols.Select(symbol => new SymbolInfo
+            {
+                id = symbol.id,
+                name = symbol.name,
+                group = symbol.group,
+                kind = symbol.kind,
+                doubled = symbol.doubled,
+                description = symbol.description
+            }).ToList()
+        };
     }
 
     internal static PlayerData ConvertToPlayerData(ServerPlayer serverPlayer, int defaultBetIndex = 0)

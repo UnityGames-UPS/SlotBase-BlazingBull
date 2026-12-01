@@ -1,0 +1,549 @@
+fileFormatVersion: 2
+guid: 83789e40199794041b51d5431751ece0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4047217743859463131
+    second: paylines-01_0
+  - first:
+      213: -4961348392435404449
+    second: paylines-01_1
+  - first:
+      213: 5409879372699818130
+    second: paylines-01_2
+  - first:
+      213: 8727545373281011919
+    second: paylines-01_3
+  - first:
+      213: -7516221859888278630
+    second: paylines-01_4
+  - first:
+      213: 2175879350766506286
+    second: paylines-01_5
+  - first:
+      213: 4703827796239213729
+    second: paylines-01_6
+  - first:
+      213: 8700821252630226066
+    second: paylines-01_7
+  - first:
+      213: -259862473976952597
+    second: paylines-01_8
+  - first:
+      213: 5312977089602824611
+    second: paylines-01_9
+  - first:
+      213: -5447755229587521876
+    second: paylines-01_10
+  - first:
+      213: 2046689413746675846
+    second: paylines-01_11
+  - first:
+      213: -3104244555057037344
+    second: paylines-01_12
+  - first:
+      213: 2812516578194524387
+    second: paylines-01_13
+  - first:
+      213: -3902623917207269305
+    second: paylines-01_14
+  - first:
+      213: 1650177303524316444
+    second: paylines-01_15
+  - first:
+      213: -8820183406308577373
+    second: paylines-01_16
+  - first:
+      213: 3450071439934064527
+    second: paylines-01_17
+  - first:
+      213: 5526794209039583116
+    second: paylines-01_18
+  - first:
+      213: -6888743841575020748
+    second: paylines-01_19
+  - first:
+      213: 6999695358385378994
+    second: paylines-01_20
+  - first:
+      213: 7953491207424162995
+    second: paylines-01_21
+  - first:
+      213: -6203278652027662846
+    second: paylines-01_22
+  - first:
+      213: -7478231933526501928
+    second: paylines-01_23
+  - first:
+      213: 7783085280998296456
+    second: paylines-01_24
+  - first:
+      213: 4829023488996320890
+    second: paylines-01_25
+  - first:
+      213: -7118675387827811234
+    second: paylines-01_26
+  - first:
+      213: -41621300062039000
+    second: paylines-01_27
+  - first:
+      213: 7263136754804667777
+    second: paylines-01_28
+  - first:
+      213: 5050832686164734407
+    second: paylines-01_29
+  - first:
+      213: -7296833894649176816
+    second: paylines-01_30
+  - first:
+      213: 609165490493194597
+    second: paylines-01_31
+  - first:
+      213: 1179611000489108796
+    second: paylines-01_32
+  - first:
+      213: 3682325120787044240
+    second: paylines-01_33
+  - first:
+      213: -3791715017408072002
+    second: paylines-01_34
+  - first:
+      213: -2938024529408159568
+    second: paylines-01_35
+  - first:
+      213: 4671921913227978964
+    second: paylines-01_36
+  - first:
+      213: -5919365349799722944
+    second: paylines-01_37
+  - first:
+      213: 7860021651657292505
+    second: paylines-01_38
+  - first:
+      213: 6561449493042060522
+    second: paylines-01_39
+  - first:
+      213: -5031019391763737844
+    second: paylines-01_40
+  - first:
+      213: -2419273204659359537
+    second: paylines-01_41
+  - first:
+      213: -1948871705406145169
+    second: paylines-01_42
+  - first:
+      213: -1805175124192366815
+    second: paylines-01_43
+  - first:
+      213: -890018010324726518
+    second: paylines-01_44
+  - first:
+      213: 2871238197542171694
+    second: paylines-01_45
+  - first:
+      213: 7959337580634691505
+    second: paylines-01_46
+  - first:
+      213: 5593925292284753328
+    second: paylines-01_47
+  - first:
+      213: 1117213252398157937
+    second: paylines-01_48
+  - first:
+      213: 1457664708155847990
+    second: paylines-01_49
+  - first:
+      213: -2729357618066416687
+    second: paylines-01_50
+  - first:
+      213: 7298954420872338011
+    second: paylines-01_51
+  - first:
+      213: 7853475860386357793
+    second: paylines-01_52
+  - first:
+      213: 3557531224871613459
+    second: paylines-01_53
+  - first:
+      213: 3132232179727621915
+    second: paylines-01_54
+  - first:
+      213: -154336605432865552
+    second: paylines-01_55
+  - first:
+      213: 1938348958506085560
+    second: paylines-01_56
+  - first:
+      213: 4817513548994323883
+    second: paylines-01_57
+  - first:
+      213: 5730396874132516583
+    second: paylines-01_58
+  - first:
+      213: 8300633399094425355
+    second: paylines-01_59
+  - first:
+      213: -1996111732434680727
+    second: paylines-01_60
+  - first:
+      213: 1476358646299477599
+    second: paylines-01_61
+  - first:
+      213: 3083784415545282106
+    second: paylines-01_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 1
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 3044
+        width: 1724
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd3b66f481b9a2830800000000000000
+      internalID: 4047217743859463131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 2
+      rect:
+        serializedVersion: 2
+        x: 3190
+        y: 3037
+        width: 1701
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51bee56cefb52bb0800000000000000
+      internalID: -4961348392435404449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3
+      rect:
+        serializedVersion: 2
+        x: 5725
+        y: 3044
+        width: 1701
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2985c7f60a0c31b40800000000000000
+      internalID: 5409879372699818130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4
+      rect:
+        serializedVersion: 2
+        x: 8267
+        y: 3022
+        width: 1701
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8c487c6487e1970800000000000000
+      internalID: 8727545373281011919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5
+      rect:
+        serializedVersion: 2
+        x: 10824
+        y: 3044
+        width: 1701
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9355548a0401b790800000000000000
+      internalID: -7516221859888278630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 6
+      rect:
+        serializedVersion: 2
+        x: 3453
+        y: 667
+        width: 1701
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e219b80cdb6423e10800000000000000
+      internalID: 2175879350766506286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 7
+      rect:
+        serializedVersion: 2
+        x: 5898
+        y: 682
+        width: 1701
+        height: 1695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4627f657a574140800000000000000
+      internalID: 4703827796239213729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b2eecbc6fdaa09a4eadd5203c776c69c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      1: 4047217743859463131
+      2: -4961348392435404449
+      3: 5409879372699818130
+      4: 8727545373281011919
+      5: -7516221859888278630
+      6: 2175879350766506286
+      7: 4703827796239213729
+      paylines-01_10: -5447755229587521876
+      paylines-01_11: 2046689413746675846
+      paylines-01_12: -3104244555057037344
+      paylines-01_13: 2812516578194524387
+      paylines-01_14: -3902623917207269305
+      paylines-01_15: 1650177303524316444
+      paylines-01_16: -8820183406308577373
+      paylines-01_17: 3450071439934064527
+      paylines-01_18: 5526794209039583116
+      paylines-01_19: -6888743841575020748
+      paylines-01_20: 6999695358385378994
+      paylines-01_21: 7953491207424162995
+      paylines-01_22: -6203278652027662846
+      paylines-01_23: -7478231933526501928
+      paylines-01_24: 7783085280998296456
+      paylines-01_25: 4829023488996320890
+      paylines-01_26: -7118675387827811234
+      paylines-01_27: -41621300062039000
+      paylines-01_28: 7263136754804667777
+      paylines-01_29: 5050832686164734407
+      paylines-01_30: -7296833894649176816
+      paylines-01_31: 609165490493194597
+      paylines-01_32: 1179611000489108796
+      paylines-01_33: 3682325120787044240
+      paylines-01_34: -3791715017408072002
+      paylines-01_35: -2938024529408159568
+      paylines-01_36: 4671921913227978964
+      paylines-01_37: -5919365349799722944
+      paylines-01_38: 7860021651657292505
+      paylines-01_39: 6561449493042060522
+      paylines-01_40: -5031019391763737844
+      paylines-01_41: -2419273204659359537
+      paylines-01_42: -1948871705406145169
+      paylines-01_43: -1805175124192366815
+      paylines-01_44: -890018010324726518
+      paylines-01_45: 2871238197542171694
+      paylines-01_46: 7959337580634691505
+      paylines-01_47: 5593925292284753328
+      paylines-01_48: 1117213252398157937
+      paylines-01_49: 1457664708155847990
+      paylines-01_50: -2729357618066416687
+      paylines-01_51: 7298954420872338011
+      paylines-01_52: 7853475860386357793
+      paylines-01_53: 3557531224871613459
+      paylines-01_54: 3132232179727621915
+      paylines-01_55: -154336605432865552
+      paylines-01_56: 1938348958506085560
+      paylines-01_57: 4817513548994323883
+      paylines-01_58: 5730396874132516583
+      paylines-01_59: 8300633399094425355
+      paylines-01_60: -1996111732434680727
+      paylines-01_61: 1476358646299477599
+      paylines-01_62: 3083784415545282106
+      paylines-01_7: 8700821252630226066
+      paylines-01_8: -259862473976952597
+      paylines-01_9: 5312977089602824611
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

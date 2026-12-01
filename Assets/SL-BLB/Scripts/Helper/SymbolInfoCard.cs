@@ -137,6 +137,64 @@ public class SymbolInfoCard : MonoBehaviour
             symbolInfo = gameManager.gameConfig.symbols.Find(s => s.id == symbolId);
         }
 
+        if (gameManager?.gameConfig?.bonusWheel != null)
+        {
+            SetupBlbCardContent(symbolInfo, gameManager);
+            return;
+        }
+
+        SetupLegacyCnyCardContent(symbolId, symbolInfo, gameManager);
+    }
+
+    private void SetupBlbCardContent(SymbolInfo symbol, GameManager gameManager)
+    {
+        infoText.alignment = TextAlignmentOptions.Center;
+        infoText.textWrappingMode = TextWrappingModes.Normal;
+
+        if (symbol == null)
+        {
+            infoText.text = string.Empty;
+            return;
+        }
+
+        // DOUBLE modifies the line win. Show the rule for every doubled symbol.
+        if (symbol.doubled)
+        {
+            infoText.text = $"DOUBLE multiplies the line win by {gameManager.gameConfig.doubleFactor:0.###}.";
+            return;
+        }
+
+        var wheel = gameManager.gameConfig.bonusWheel;
+        if (symbol.id == wheel.symbolId)
+        {
+            var lines = new List<string>(3);
+            if (gameManager.TryGetLinePayout("spin1", out double oneSpinPayout))
+            {
+                lines.Add($"1 from left: {oneSpinPayout:0.00#}");
+            }
+            if (gameManager.TryGetLinePayout("spin2", out double twoSpinPayout))
+            {
+                lines.Add($"2 from left: {twoSpinPayout:0.00#}");
+            }
+            lines.Add($"{wheel.minOnPayline} on a payline triggers the wheel.");
+            infoText.text = string.Join("\n", lines);
+            return;
+        }
+
+        if (gameManager.TryGetLinePayout(symbol.kind, out double payout))
+        {
+            infoText.alignment = TextAlignmentOptions.Flush;
+            infoText.textWrappingMode = TextWrappingModes.NoWrap;
+            infoText.text = $"<color=#FFC700>X3</color>   {payout:0.00#}";
+            return;
+        }
+
+        infoText.text = symbol.description ?? string.Empty;
+    }
+
+    // Legacy CNY uses symbol-specific payout arrays and special-symbol messages.
+    private void SetupLegacyCnyCardContent(int symbolId, SymbolInfo symbolInfo, GameManager gameManager)
+    {
         string symbolNameLower = symbolInfo != null ? (symbolInfo.name ?? "").ToLower() : "";
 
         // Check if special symbol: Wild (ID 10), USpin (ID 11), MoneyBag (ID 12)

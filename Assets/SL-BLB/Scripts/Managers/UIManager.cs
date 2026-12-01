@@ -164,6 +164,20 @@ public class UIManager : MonoBehaviour
 
     [Header("Game Rules Dynamic Texts")]
     [SerializeField] private TMP_Text totalLineCountText;
+
+    [Header("Blazing Bull Info Page Payouts")]
+    [SerializeField] private TMP_Text blbRedSevenPayout;
+    [SerializeField] private TMP_Text blbGreenSevenPayout;
+    [SerializeField] private TMP_Text blbBlueSevenPayout;
+    [SerializeField] private TMP_Text blbAnySevenPayout;
+    [SerializeField] private TMP_Text blbBarPayout;
+    [SerializeField] private TMP_Text blbFiveBarPayout;
+    [SerializeField] private TMP_Text blbAnyBarPayout;
+    [SerializeField] private TMP_Text blbAnyMixedPayout;
+    [SerializeField] private TMP_Text blbOneSpinPayout;
+    [SerializeField] private TMP_Text blbTwoSpinsPayout;
+
+    [Header("Legacy CNY Info Page Payouts")]
     [SerializeField] private TMP_Text ruleSymbol0Text;
     [SerializeField] private TMP_Text ruleSymbol1Text;
     [SerializeField] private TMP_Text ruleSymbol2Text;
@@ -1377,6 +1391,42 @@ public class UIManager : MonoBehaviour
             totalLineCountText.text = gameManager.gameConfig.paylineCount.ToString();
         }
 
+        if (gameManager.gameConfig.bonusWheel != null)
+        {
+            UpdateBlbInfoPagePayouts();
+        }
+        else
+        {
+            UpdateLegacyCnyRuleTexts();
+        }
+    }
+
+    private void UpdateBlbInfoPagePayouts()
+    {
+        // Match each visible paytable row to its server payout key.
+        SetBlbPayoutText(blbRedSevenPayout, "sevenRed");
+        SetBlbPayoutText(blbGreenSevenPayout, "sevenGreen");
+        SetBlbPayoutText(blbBlueSevenPayout, "sevenBlue");
+        SetBlbPayoutText(blbAnySevenPayout, "anySeven");
+        SetBlbPayoutText(blbBarPayout, "bar");
+        SetBlbPayoutText(blbFiveBarPayout, "bar5");
+        SetBlbPayoutText(blbAnyBarPayout, "anyBar");
+        SetBlbPayoutText(blbAnyMixedPayout, "anyMixed");
+        SetBlbPayoutText(blbOneSpinPayout, "spin1");
+        SetBlbPayoutText(blbTwoSpinsPayout, "spin2");
+    }
+
+    private void SetBlbPayoutText(TMP_Text label, string payoutKey)
+    {
+        if (label == null) return;
+        label.text = gameManager.TryGetLinePayout(payoutKey, out double payout)
+            ? payout.ToString("0.00#")
+            : string.Empty;
+    }
+
+    // Legacy CNY rows show the configured payout for each match count.
+    private void UpdateLegacyCnyRuleTexts()
+    {
         TMP_Text[] symbolTexts = {
             ruleSymbol0Text, ruleSymbol1Text, ruleSymbol2Text, ruleSymbol3Text,
             ruleSymbol4Text, ruleSymbol5Text, ruleSymbol6Text, ruleSymbol7Text,
