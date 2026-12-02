@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 02b874d185d2f634390589fbfb820c86
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -740221573765742975
+    second: 5 Bar Double_00006_0
+  - first:
+      213: 508129928641989139
+    second: 5 Bar Double_00006_1
+  - first:
+      213: 7329962145443647579
+    second: 5 Bar Double_00006_2
+  - first:
+      213: -2534536641787989576
+    second: 5 Bar Double_00006_3
+  - first:
+      213: 5391440368634870422
+    second: 5 Bar Double_00006_4
+  - first:
+      213: -19983307258251180
+    second: 5 Bar Double_00006_5
+  - first:
+      213: -7980123422010592141
+    second: 5 Bar Double_00006_6
+  - first:
+      213: 7820127032100937962
+    second: 5 Bar Double_00006_7
+  - first:
+      213: -9211959633363369510
+    second: 5 Bar Double_00006_8
+  - first:
+      213: 5182300976333716959
+    second: 5 Bar Double_00006_9
+  - first:
+      213: -3102534985983959971
+    second: 5 Bar Double_00006_10
+  - first:
+      213: -3843931298855317861
+    second: 5 Bar Double_00006_11
+  - first:
+      213: 8171272673672477769
+    second: 5 Bar Double_00006_12
+  - first:
+      213: -6143235570308597181
+    second: 5 Bar Double_00006_13
+  - first:
+      213: 9212365489366957589
+    second: 5 Bar Double_00006_14
+  - first:
+      213: -6525498615287595371
+    second: 5 Bar Double_00006_15
+  - first:
+      213: -9193308262219737908
+    second: 5 Bar Double_00006_16
+  - first:
+      213: -1548252200146401190
+    second: 5 Bar Double_00006_17
+  - first:
+      213: 1790208825502995453
+    second: 5 Bar Double_00006_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 362
+        width: 30
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ebc9886643ab5f0800000000000000
+      internalID: -740221573765742975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_1
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 380
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a43785a7d3d0700800000000000000
+      internalID: 508129928641989139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_2
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 389
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b509a384cb149b560800000000000000
+      internalID: 7329962145443647579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 376
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1f3045a5483dcd0800000000000000
+      internalID: -2534536641787989576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_4
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 345
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69abe20437e32da40800000000000000
+      internalID: 5391440368634870422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_5
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 34
+        width: 368
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4583f65b94109bff0800000000000000
+      internalID: -19983307258251180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 366
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374b8473708e04190800000000000000
+      internalID: -7980123422010592141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_7
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 321
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae06ec65a1ca68c60800000000000000
+      internalID: 7820127032100937962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_8
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 280
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad18320458b882080800000000000000
+      internalID: -9211959633363369510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_9
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 263
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddf78de74b3be740800000000000000
+      internalID: 5182300976333716959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 156
+        width: 27
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c54314ed491f4d0800000000000000
+      internalID: -3102534985983959971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_11
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 160
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e09b689dc97aac0800000000000000
+      internalID: -3843931298855317861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_12
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 184
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94cba151431366170800000000000000
+      internalID: 8171272673672477769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 141
+        width: 6
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a363c0cc7debaa0800000000000000
+      internalID: -6143235570308597181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_14
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 156
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ef8c67a95e8df70800000000000000
+      internalID: 9212365489366957589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_15
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 112
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59eba7d3595c075a0800000000000000
+      internalID: -6525498615287595371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_16
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 93
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc49abff7deca6080800000000000000
+      internalID: -9193308262219737908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_17
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 68
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a588e83b3d0838ae0800000000000000
+      internalID: -1548252200146401190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5 Bar Double_00006_18
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 56
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df310ed117918d810800000000000000
+      internalID: 1790208825502995453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      5 Bar Double_00006_0: -740221573765742975
+      5 Bar Double_00006_1: 508129928641989139
+      5 Bar Double_00006_10: -3102534985983959971
+      5 Bar Double_00006_11: -3843931298855317861
+      5 Bar Double_00006_12: 8171272673672477769
+      5 Bar Double_00006_13: -6143235570308597181
+      5 Bar Double_00006_14: 9212365489366957589
+      5 Bar Double_00006_15: -6525498615287595371
+      5 Bar Double_00006_16: -9193308262219737908
+      5 Bar Double_00006_17: -1548252200146401190
+      5 Bar Double_00006_18: 1790208825502995453
+      5 Bar Double_00006_2: 7329962145443647579
+      5 Bar Double_00006_3: -2534536641787989576
+      5 Bar Double_00006_4: 5391440368634870422
+      5 Bar Double_00006_5: -19983307258251180
+      5 Bar Double_00006_6: -7980123422010592141
+      5 Bar Double_00006_7: 7820127032100937962
+      5 Bar Double_00006_8: -9211959633363369510
+      5 Bar Double_00006_9: 5182300976333716959
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -202,14 +202,36 @@ public class ServerPayload
     public bool isRoundOver;                 // True when free spin round is over
     public double totalRoundWin;             // Total round win (at payload level when isRoundOver)
 
-    // CNY fields
-    public double winAmount;
+    public double winAmount;                 // Shared cash win for the spin.
+
+    // Blazing Bull paid-spin fields.
+    public double lineWin;
+    public double totalBet;
+    public bool capped;
+    public List<ServerBlbLineWin> lineWins;
+
+    // Legacy CNY fields.
     public double grandTotalWin;
     public double netReturnRatio;
     public List<ServerWaysWin> waysWins;
     public ServerUSpinResult uSpin;
     public ServerMoneyBagResult moneyBag;
     public ServerFreeGamesResult freeGames;
+}
+
+[Serializable]
+public class ServerBlbLineWin
+{
+    public int lineIndex;                    // Zero-based index into the init paylines.
+    public int lineNumber;                   // One-based number shown to the player.
+    public string category;
+    public List<int> symbolIds;
+    public List<ServerPosition> positions;
+    public int matchCount;
+    public double baseMultiplier;
+    public int doubleCount;
+    public double lineMultiplier;
+    public double win;                       // Server-calculated cash payout for this line.
 }
 
 [Serializable]
@@ -382,6 +404,12 @@ public class SpinResult
     public double grandTotalWin;
     public List<WinLine> winLines;
     public PlayerData playerData;
+
+    // Server-authoritative Blazing Bull paid-spin details.
+    public double lineWin;
+    public double totalBet;
+    public bool capped;
+
     public FreeSpinData freeSpinData;
     public ScatterData scatterData;
     public OverlayScatterData overlayScatterData; // Keep for safety/UI compilation
@@ -418,8 +446,8 @@ public class SpinResult
 public class WinLine
 {
     public int lineId;
-    public int symbolId;
-    public List<int> positions;  // Flat list: [row * 5 + col]
+    public int symbolId;         // Legacy CNY symbol ID. BLB uses landed cell IDs.
+    public List<int> positions;  // Flat positions: row * reel count + col.
     public double winAmount;
 }
 
@@ -674,7 +702,83 @@ public static class InitDataConverter
     }
 
     /// <summary>
-    /// Converts server response to client SpinResult
+    /// Converts a successful Blazing Bull paid spin to the client result.
+    /// </summary>
+    internal static SpinResult ConvertBlbSpinResult(ServerSpinResponse serverResponse, GameConfig gameConfig)
+    {
+        if (serverResponse == null) throw new ArgumentNullException(nameof(serverResponse));
+        if (gameConfig == null) throw new ArgumentNullException(nameof(gameConfig));
+
+        var payload = serverResponse.payload;
+        if (!serverResponse.success || payload == null || serverResponse.player?.balance == null)
+        {
+            throw new ArgumentException("Blazing Bull result requires a successful spin, payload, and settled balance.", nameof(serverResponse));
+        }
+
+        if (gameConfig.reelCount <= 0 || gameConfig.rowCount <= 0 || gameConfig.symbolCount <= 0)
+        {
+            throw new ArgumentException("Blazing Bull result requires valid reel, row, and symbol counts from init.", nameof(gameConfig));
+        }
+
+        // The server sends rows, while SlotView reads one column per reel.
+        var serverRows = serverResponse.matrix;
+        if (serverRows == null || serverRows.Count != gameConfig.rowCount ||
+            serverRows.Any(row => row == null || row.Count != gameConfig.reelCount))
+        {
+            throw new ArgumentException("Blazing Bull result matrix must match the grid dimensions from init.", nameof(serverResponse));
+        }
+
+        return new SpinResult
+        {
+            resultMatrix = TransposeResultMatrix(serverRows, gameConfig.reelCount, gameConfig.symbolCount),
+            winAmount = payload.winAmount,
+            lineWin = payload.lineWin,
+            totalBet = payload.totalBet,
+            capped = payload.capped,
+            winLines = ConvertBlbWinningLines(payload.lineWins, gameConfig),
+            playerData = new PlayerData { balance = serverResponse.player.balance.Value }
+        };
+    }
+
+    private static List<WinLine> ConvertBlbWinningLines(List<ServerBlbLineWin> serverLines, GameConfig gameConfig)
+    {
+        var winLines = new List<WinLine>(serverLines?.Count ?? 0);
+        if (serverLines == null) return winLines;
+
+        foreach (var line in serverLines)
+        {
+            if (line == null || line.lineIndex < 0 || line.lineIndex >= gameConfig.paylineCount ||
+                line.positions == null || line.positions.Count == 0)
+            {
+                throw new ArgumentException("Blazing Bull winning line requires a valid line index and at least one cell.", nameof(serverLines));
+            }
+
+            var positions = new List<int>(line.positions.Count);
+            foreach (var position in line.positions)
+            {
+                if (position == null || position.row < 0 || position.row >= gameConfig.rowCount ||
+                    position.col < 0 || position.col >= gameConfig.reelCount)
+                {
+                    throw new ArgumentException($"Blazing Bull line {line.lineIndex} contains a cell outside the grid.", nameof(serverLines));
+                }
+
+                positions.Add(position.row * gameConfig.reelCount + position.col);
+            }
+
+            winLines.Add(new WinLine
+            {
+                lineId = line.lineIndex,
+                symbolId = -1, // A BLB line can contain several different symbols.
+                positions = positions,
+                winAmount = line.win
+            });
+        }
+
+        return winLines;
+    }
+
+    /// <summary>
+    /// Converts a legacy CNY server response to the client spin result.
     /// </summary>
     internal static SpinResult ConvertServerResponseToSpinResult(ServerSpinResponse serverResponse, double currentBalance, double betAmount, GameConfig gameConfig)
     {
@@ -785,15 +889,18 @@ public static class InitDataConverter
             return GenerateDefaultMatrix(rowCount);
         }
 
-        int totalRows = sourceReels.Count;
-        int totalCols = sourceReels[0].Count;
+        return TransposeResultMatrix(sourceReels, sourceReels[0].Count);
+    }
 
-        var matrix = new List<List<int>>();
+    private static List<List<int>> TransposeResultMatrix(List<List<string>> sourceReels, int reelCount, int? blbSymbolCount = null)
+    {
+        int rowCount = sourceReels.Count;
+        var matrix = new List<List<int>>(reelCount);
 
-        for (int col = 0; col < totalCols; col++)
+        for (int col = 0; col < reelCount; col++)
         {
-            var column = new List<int>();
-            for (int row = 0; row < totalRows; row++)
+            var column = new List<int>(rowCount);
+            for (int row = 0; row < rowCount; row++)
             {
                 if (col >= sourceReels[row].Count)
                 {
@@ -803,8 +910,14 @@ public static class InitDataConverter
                 }
 
                 string symbolStr = sourceReels[row][col];
-                if (!int.TryParse(symbolStr, out int symbolId))
+                if (!int.TryParse(symbolStr, out int symbolId) ||
+                    (blbSymbolCount.HasValue && (symbolId < 0 || symbolId >= blbSymbolCount.Value)))
                 {
+                    if (blbSymbolCount.HasValue)
+                    {
+                        throw new ArgumentException($"Blazing Bull result has an invalid symbol ID at row {row}, column {col}.", nameof(sourceReels));
+                    }
+
                     UnityEngine.Debug.LogError($"Failed to parse symbol: {symbolStr}");
                     column.Add(0);
                     continue;

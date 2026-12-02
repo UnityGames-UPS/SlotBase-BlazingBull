@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 0bb5c8377a8c85a4f8996c297269adab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5136517129116251146
+    second: Bar Double Resized 400X400_00012_0
+  - first:
+      213: -4804508450701777456
+    second: Bar Double Resized 400X400_00012_1
+  - first:
+      213: 7499934747889388913
+    second: Bar Double Resized 400X400_00012_2
+  - first:
+      213: -7889502033499503872
+    second: Bar Double Resized 400X400_00012_3
+  - first:
+      213: 2720575138578368056
+    second: Bar Double Resized 400X400_00012_4
+  - first:
+      213: -5903409384535911083
+    second: Bar Double Resized 400X400_00012_5
+  - first:
+      213: 7914837925746029215
+    second: Bar Double Resized 400X400_00012_6
+  - first:
+      213: -8638210287479971559
+    second: Bar Double Resized 400X400_00012_7
+  - first:
+      213: -1114341002030182816
+    second: Bar Double Resized 400X400_00012_8
+  - first:
+      213: 4092055027710116421
+    second: Bar Double Resized 400X400_00012_9
+  - first:
+      213: 6849279702203828994
+    second: Bar Double Resized 400X400_00012_10
+  - first:
+      213: -8104850599960626233
+    second: Bar Double Resized 400X400_00012_11
+  - first:
+      213: 2216678869031556666
+    second: Bar Double Resized 400X400_00012_12
+  - first:
+      213: 2139800299502318073
+    second: Bar Double Resized 400X400_00012_13
+  - first:
+      213: -1408559296511049437
+    second: Bar Double Resized 400X400_00012_14
+  - first:
+      213: -5185826198629725875
+    second: Bar Double Resized 400X400_00012_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04feaf4d13984740800000000000000
+      internalID: 5136517129116251146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 395
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5ee8bf405f25db0800000000000000
+      internalID: -4804508450701777456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_2
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 377
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d4e86baee151860800000000000000
+      internalID: 7499934747889388913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_3
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 371
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0034a8e63bbd28290800000000000000
+      internalID: -7889502033499503872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_4
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 380
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83609bf9cac61c520800000000000000
+      internalID: 2720575138578368056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_5
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 44
+        width: 387
+        height: 322
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555970f3170e21ea0800000000000000
+      internalID: -5903409384535911083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_6
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 362
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92b1eaa82727dd60800000000000000
+      internalID: 7914837925746029215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_7
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 356
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911a1afb289ee1880800000000000000
+      internalID: -8638210287479971559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_8
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 315
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e865f33c01980f0800000000000000
+      internalID: -1114341002030182816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_9
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 297
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5424308fd56e9c830800000000000000
+      internalID: 4092055027710116421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 209
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b0721a9978d0f50800000000000000
+      internalID: 6849279702203828994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_11
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 183
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb3cb71259c58f80800000000000000
+      internalID: -8104850599960626233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 179
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a369db9dfa933ce10800000000000000
+      internalID: 2216678869031556666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_13
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 109
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f13c16090912bd10800000000000000
+      internalID: 2139800299502318073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_14
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 123
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321826e58cac37ce0800000000000000
+      internalID: -1408559296511049437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bar Double Resized 400X400_00012_15
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 68
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49c2cb4c8e3808b0800000000000000
+      internalID: -5185826198629725875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bar Double Resized 400X400_00012_0: 5136517129116251146
+      Bar Double Resized 400X400_00012_1: -4804508450701777456
+      Bar Double Resized 400X400_00012_10: 6849279702203828994
+      Bar Double Resized 400X400_00012_11: -8104850599960626233
+      Bar Double Resized 400X400_00012_12: 2216678869031556666
+      Bar Double Resized 400X400_00012_13: 2139800299502318073
+      Bar Double Resized 400X400_00012_14: -1408559296511049437
+      Bar Double Resized 400X400_00012_15: -5185826198629725875
+      Bar Double Resized 400X400_00012_2: 7499934747889388913
+      Bar Double Resized 400X400_00012_3: -7889502033499503872
+      Bar Double Resized 400X400_00012_4: 2720575138578368056
+      Bar Double Resized 400X400_00012_5: -5903409384535911083
+      Bar Double Resized 400X400_00012_6: 7914837925746029215
+      Bar Double Resized 400X400_00012_7: -8638210287479971559
+      Bar Double Resized 400X400_00012_8: -1114341002030182816
+      Bar Double Resized 400X400_00012_9: 4092055027710116421
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

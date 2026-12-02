@@ -1790,6 +1790,8 @@ public class UIManager : MonoBehaviour
 
     #region Universal Win Popup
 
+    internal bool HasUniversalWinPopup => universalWinPopup != null;
+
     internal void ShowUniversalWinPopup(WinPopupType type, double winAmount, int freeSpinCount = 0, System.Action onTakePressed = null)
     {
         if (universalWinPopup == null) return;

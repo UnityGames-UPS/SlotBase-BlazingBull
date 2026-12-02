@@ -297,10 +297,7 @@ public class GameManager : MonoBehaviour
 
         if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
         {
-            double totalPay = GetTotalPay();
-            double multiplier = totalPay > 0 ? (lastResult.winAmount / totalPay) : 0;
-
-            if (multiplier >= bigWinMultiplierThreshold)
+            if (ShouldShowBigWinPopup(lastResult))
             {
                 uiManager.DisableControlsDuringWinAnimation();
                 currentState = GameState.Idle;
@@ -325,21 +322,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private IEnumerator TriggerWinPopupWithDelay(float delay, SpinResult result)
+    private bool ShouldShowBigWinPopup(SpinResult result)
     {
+        // A scene without a popup uses the normal win flow at any payout.
+        if (!uiManager.HasUniversalWinPopup) return false;
+
         double totalPay = GetTotalPay();
         double multiplier = totalPay > 0 ? (result.winAmount / totalPay) : 0;
-        if (multiplier < bigWinMultiplierThreshold)
-        {
-            waitingForSpecialWin = false;
-            yield break;
-        }
+        return multiplier >= bigWinMultiplierThreshold;
+    }
 
+    private IEnumerator TriggerWinPopupWithDelay(float delay, SpinResult result)
+    {
         waitingForSpecialWin = true;
 
         yield return new WaitForSeconds(delay);
 
-        if (lastResult == result && multiplier >= bigWinMultiplierThreshold)
+        if (lastResult == result && ShouldShowBigWinPopup(result))
         {
             uiManager.TriggerBigWinPopup(result, () =>
             {
@@ -354,16 +353,10 @@ public class GameManager : MonoBehaviour
 
     private void OnWinAnimationComplete()
     {
-        if (lastResult != null)
+        // The popup path delays the bottom-bar update until the win animation finishes.
+        if (lastResult != null && ShouldShowBigWinPopup(lastResult))
         {
-            double totalPay = GetTotalPay();
-            double multiplier = totalPay > 0 ? (lastResult.winAmount / totalPay) : 0;
-
-            // Only update UI here if it wasn't already updated in OnReelsStoppedComplete (multiplier < bigWinMultiplierThreshold)
-            if (multiplier >= bigWinMultiplierThreshold)
-            {
-                uiManager.OnSpinStopping(lastResult);
-            }
+            uiManager.OnSpinStopping(lastResult);
         }
 
         StartCoroutine(ProcessSpecialFeaturesAfterWin());

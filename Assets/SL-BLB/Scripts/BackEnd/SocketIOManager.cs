@@ -395,16 +395,23 @@ public class SocketIOManager : MonoBehaviour
         return;
       }
 
-      double currentBalance = gameManager.playerData.balance;
-      double betAmount = gameManager.currentBetAmount;
       GameConfig gameConfig = gameManager.gameConfig;
 
-      SpinResult result = InitDataConverter.ConvertServerResponseToSpinResult(
-          serverResponse,
-          currentBalance,
-          betAmount,
-          gameConfig
-      );
+      // The init configuration identifies BLB even when the wheel did not trigger.
+      SpinResult result;
+      if (gameConfig?.bonusWheel != null)
+      {
+        result = InitDataConverter.ConvertBlbSpinResult(serverResponse, gameConfig);
+      }
+      else
+      {
+        result = InitDataConverter.ConvertServerResponseToSpinResult(
+            serverResponse,
+            gameManager.playerData.balance,
+            gameManager.currentBetAmount,
+            gameConfig
+        );
+      }
 
       result.playerData.currentBetIndex = gameManager.currentBetIndex;
 

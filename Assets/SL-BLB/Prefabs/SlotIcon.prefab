@@ -322,5 +322,5 @@ MonoBehaviour:
   StartOnAwake: 0
   StartonEnable: 1
   currentAnimationState: 0
-  AnimationSpeed: 70
+  AnimationSpeed: 24
   delayBetweenLoop: 0
