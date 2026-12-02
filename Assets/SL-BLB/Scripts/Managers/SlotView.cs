@@ -367,11 +367,10 @@ public class SlotView : MonoBehaviour
 
         if (UsesBlbSymbols)
         {
-            // Continue the pattern outward from the first and last visible symbols.
+            // Extend the pattern beyond the landed rows. The reel mask clips the buffer sprites.
             int lastVisibleImageIndex = FirstVisibleImageIndex + rowCount - 1;
             FillBlbBuffer(reel.images, FirstVisibleImageIndex, -1, visibleSymbolIds[0] == BlbBlankSymbolId);
             FillBlbBuffer(reel.images, lastVisibleImageIndex, 1, visibleSymbolIds[rowCount - 1] == BlbBlankSymbolId);
-            SetBlbBufferVisible(reel.images, rowCount, false);
         }
         else
         {
@@ -405,19 +404,6 @@ public class SlotView : MonoBehaviour
             bool isBlank = !previousWasBlank;
             SetSymbolImage(images[i], isBlank ? blankSprite : GetFillerSprite());
             previousWasBlank = isBlank;
-        }
-    }
-
-    private static void SetBlbBufferVisible(List<Image> images, int rowCount, bool visible)
-    {
-        // At the tighter pitch, buffer icons can sit partly inside the mask while the reel rests.
-        int endOfVisibleRows = FirstVisibleImageIndex + rowCount;
-        for (int i = 0; i < images.Count; i++)
-        {
-            if (i >= FirstVisibleImageIndex && i < endOfVisibleRows) continue;
-
-            Image image = images[i];
-            image.canvasRenderer.SetAlpha(visible && image.sprite != null ? 1f : 0f);
         }
     }
 
@@ -513,13 +499,6 @@ public class SlotView : MonoBehaviour
         if (delay > 0)
         {
             startSequence.AppendInterval(delay);
-        }
-
-        if (UsesBlbSymbols)
-        {
-            // Reveal each reel's buffer only when that reel starts moving.
-            startSequence.AppendCallback(() =>
-                SetBlbBufferVisible(reelImagesList[columnIndex].images, gameManager.gameConfig.rowCount, true));
         }
 
         startSequence.Append(
