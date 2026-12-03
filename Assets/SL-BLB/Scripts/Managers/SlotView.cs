@@ -126,6 +126,12 @@ public class SlotView : MonoBehaviour
     [Tooltip("GameObject references for win animations. Each should have an ImageAnimation component attached.")]
     [SerializeField] private ColumnOverlays[] winAnimationColumns = new ColumnOverlays[5];
 
+    [Header("BLB Payline Replay")]
+    [Tooltip("Line images in server lineIndex order: middle, top, bottom, descending, ascending.")]
+    [SerializeField] private Image[] blbWinLineImages = new Image[5];
+    [Tooltip("Foreground for winning graphics, under the same reel mask as the line images.")]
+    [SerializeField] private RectTransform blbWinSymbolLayer;
+
 
     [Header("Symbol Info Card")]
     [SerializeField] private SymbolInfoCard symbolInfoCard;
@@ -139,6 +145,7 @@ public class SlotView : MonoBehaviour
     private List<Tween> winTweens = new List<Tween>();
     private List<int> reelCycleCount = new List<int>();
     private Coroutine winAnimationCoroutine;
+    private readonly List<System.Action> restoreBlbWinGraphics = new List<System.Action>();
 
 
     internal List<List<int>> currentDisplayMatrix;
@@ -172,6 +179,7 @@ public class SlotView : MonoBehaviour
     {
         DisableColumns(winBoxColumns);
         DisableColumns(winAnimationColumns);
+        HideBlbWinLines();
         HidePhase1TotalWinText();
         if (symbolInfoCard) symbolInfoCard.HideCard();
     }
@@ -1042,19 +1050,22 @@ public class SlotView : MonoBehaviour
 
     #region Win Line Animation
 
-    internal void ShowWinLineAnimation(List<WinLine> winLines, System.Action onComplete)
+    internal void ShowWinLineAnimation(List<WinLine> winLines, System.Action onComplete,
+        BlbBonusWheelResult bonusWheel = null)
     {
-        if (winLines == null || winLines.Count == 0)
+        // A wheel-only result has trigger cells even when the paid line list is empty.
+        if (!UsesBlbSymbols) bonusWheel = null;
+        if (bonusWheel == null && (winLines == null || winLines.Count == 0))
         {
             onComplete?.Invoke();
             return;
         }
 
         if (winAnimationCoroutine != null) StopCoroutine(winAnimationCoroutine);
-        winAnimationCoroutine = StartCoroutine(PlayTwoPhaseWinLines(winLines, onComplete));
+        winAnimationCoroutine = StartCoroutine(PlayTwoPhaseWinLines(winLines ?? new List<WinLine>(), onComplete, bonusWheel));
     }
 
-    private IEnumerator PlayTwoPhaseWinLines(List<WinLine> winLines, System.Action onComplete)
+    private IEnumerator PlayTwoPhaseWinLines(List<WinLine> winLines, System.Action onComplete, BlbBonusWheelResult bonusWheel)
     {
         bool useBlbSymbols = UsesBlbSymbols;
 
@@ -1080,6 +1091,8 @@ public class SlotView : MonoBehaviour
             }
         }
 
+        if (bonusWheel != null) allWinPositions.UnionWith(bonusWheel.positions);
+
         Debug.Log($"[PlayTwoPhaseWinLines] Phase 1: Showing all {allWinPositions.Count} winning icons at once for {winLines.Count} win lines");
 
         // BLB shows its total win in the bottom bar. CNY also shows it over the reels.
@@ -1100,8 +1113,17 @@ public class SlotView : MonoBehaviour
 
         AudioManager.Instance?.PlayWinLinePhase1Start();
 
-        // Animate all winning symbols and wait for their ImageAnimation loops to complete
-        yield return AnimateWinPositions(allWinPositions);
+        // Bonus winners keep looping behind the wheel after the first pass signals completion.
+        bool hasWinAnimation = true;
+        bool keepPlaying = bonusWheel != null;
+        yield return AnimateWinPositions(allWinPositions, () => hasWinAnimation = false, keepPlaying: keepPlaying);
+
+        if (keepPlaying)
+        {
+            winAnimationCoroutine = null;
+            onComplete?.Invoke();
+            yield break;
+        }
 
         KillWinTweens(false);
         HideAllWinLineTexts();
@@ -1118,15 +1140,64 @@ public class SlotView : MonoBehaviour
         ));
 
         bool skipPhase2 = (gameManager != null && (gameManager.isInFreeSpins || gameManager.isAutoPlaying)) || hasSpecialFeature;
-        if (skipPhase2)
+        if (!hasWinAnimation || skipPhase2)
         {
             yield break;
         }
 
-        // ==========================================
-        // PHASE 2: Individual Win Line presentation loop
-        // ==========================================
-        while (true)
+        yield return ReplayWinLines(winLines, useBlbSymbols);
+    }
+
+    /// <summary>
+    /// Replaces the background animations with individual paylines after the wheel popup fades.
+    /// A completion callback requests one pass for Autoplay. Manual play keeps cycling the lines.
+    /// </summary>
+    internal void ReplayBlbBonusWheelWinLines(SpinResult result, System.Action onComplete = null)
+    {
+        if (!UsesBlbSymbols || result?.blbBonusWheel == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        KillWinTweens();
+
+        // Preserve the server's order within the paid lines and then within the wheel lines.
+        var replayLines = result.winLines != null ? new List<WinLine>(result.winLines) : new List<WinLine>();
+        var triggerPositions = new HashSet<int>(result.blbBonusWheel.positions);
+        var config = gameManager.gameConfig;
+        foreach (int lineId in result.blbBonusWheel.lineIndexes)
+        {
+            if (config.paylines == null || lineId < 0 || lineId >= config.paylines.Count) continue;
+
+            var rows = config.paylines[lineId];
+            var positions = new List<int>(rows.Count);
+            for (int col = 0; col < rows.Count; col++)
+            {
+                int position = rows[col] * config.reelCount + col;
+                if (triggerPositions.Contains(position)) positions.Add(position);
+            }
+
+            if (positions.Count > 0)
+            {
+                // The wheel has one prize for the round. These lines are only for the replay.
+                replayLines.Add(new WinLine { lineId = lineId, positions = positions });
+            }
+        }
+
+        if (replayLines.Count == 0)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        winAnimationCoroutine = StartCoroutine(ReplayWinLines(replayLines, useBlbSymbols: true, onComplete: onComplete));
+    }
+
+    // Phase 2 is shared by the regular replay and the replay after a BLB wheel award.
+    private IEnumerator ReplayWinLines(List<WinLine> winLines, bool useBlbSymbols, System.Action onComplete = null)
+    {
+        do
         {
             foreach (var winLine in winLines)
             {
@@ -1134,6 +1205,8 @@ public class SlotView : MonoBehaviour
 
                 KillWinTweens(false);
                 HideAllWinLineTexts();
+
+                bool showInForeground = useBlbSymbols && ShowBlbWinLine(winLine.lineId);
 
                 // CNY shows each line's payout on its first winning cell.
                 if (!useBlbSymbols && winLines.Count > 1 &&
@@ -1143,9 +1216,69 @@ public class SlotView : MonoBehaviour
                 }
 
                 // Animate win line symbols and wait for their ImageAnimation loops to complete
-                yield return AnimateWinPositions(winLine.positions);
+                yield return AnimateWinPositions(winLine.positions, showInForeground: showInForeground);
             }
+        } while (onComplete == null);
+
+        KillWinTweens(false);
+        winAnimationCoroutine = null;
+        onComplete();
+    }
+
+    private bool ShowBlbWinLine(int lineId)
+    {
+        if (blbWinSymbolLayer == null || blbWinLineImages == null ||
+            lineId < 0 || lineId >= blbWinLineImages.Length) return false;
+
+        Image line = blbWinLineImages[lineId];
+        if (line == null) return false;
+
+        // The graphic covers the full payline. Result positions drive only the symbol animations.
+        line.gameObject.SetActive(true);
+        return true;
+    }
+
+    private void HideBlbWinLines()
+    {
+        if (blbWinLineImages == null) return;
+
+        foreach (var line in blbWinLineImages)
+        {
+            if (line != null) line.gameObject.SetActive(false);
         }
+    }
+
+    private void RaiseBlbWinGraphic(RectTransform graphic)
+    {
+        Transform parent = graphic.parent;
+        int siblingIndex = graphic.GetSiblingIndex();
+        Vector2 anchorMin = graphic.anchorMin;
+        Vector2 anchorMax = graphic.anchorMax;
+        Vector2 sizeDelta = graphic.sizeDelta;
+        Vector3 anchoredPosition = graphic.anchoredPosition3D;
+        Vector3 localScale = graphic.localScale;
+        Quaternion localRotation = graphic.localRotation;
+        Vector2 size = graphic.rect.size;
+        Vector3 position = graphic.position;
+
+        // Preserve the landed cell's geometry. The foreground is clipped to the reel opening.
+        graphic.SetParent(blbWinSymbolLayer, true);
+        graphic.anchorMin = graphic.anchorMax = new Vector2(0.5f, 0.5f);
+        graphic.sizeDelta = size;
+        graphic.position = position;
+
+        restoreBlbWinGraphics.Add(() =>
+        {
+            if (graphic == null || parent == null) return;
+            graphic.SetParent(parent, false);
+            graphic.SetSiblingIndex(siblingIndex);
+            graphic.anchorMin = anchorMin;
+            graphic.anchorMax = anchorMax;
+            graphic.sizeDelta = sizeDelta;
+            graphic.anchoredPosition3D = anchoredPosition;
+            graphic.localScale = localScale;
+            graphic.localRotation = localRotation;
+        });
     }
 
     private bool TryGetWinCell(int position, out int col, out int row)
@@ -1163,12 +1296,13 @@ public class SlotView : MonoBehaviour
         return row < rowCount;
     }
 
-    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions)
+    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, System.Action onNoBlbAnimation = null,
+        bool showInForeground = false, bool keepPlaying = false)
     {
         if (flatPositions == null) yield break;
         if (UsesBlbSymbols)
         {
-            yield return AnimateBlbWinPositions(flatPositions);
+            yield return AnimateBlbWinPositions(flatPositions, onNoBlbAnimation, showInForeground, keepPlaying);
             yield break;
         }
 
@@ -1267,7 +1401,8 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private IEnumerator AnimateBlbWinPositions(IEnumerable<int> flatPositions)
+    private IEnumerator AnimateBlbWinPositions(IEnumerable<int> flatPositions, System.Action onNoAnimation,
+        bool showInForeground, bool keepPlaying)
     {
         int loopCount = gameManager.isAutoPlaying ? 1 : winSymbolLoopCount;
         var startAnimations = new List<System.Action>();
@@ -1285,7 +1420,11 @@ public class SlotView : MonoBehaviour
                 var graphic = GetBlbBullGraphic(col, row);
                 if (graphic != null)
                 {
-                    startAnimations.Add(() => PlayBlbBullWin(graphic, symbolImage, () => completed++));
+                    startAnimations.Add(() =>
+                    {
+                        if (showInForeground) RaiseBlbWinGraphic(graphic.rectTransform);
+                        PlayBlbBullWin(graphic, symbolImage, showInForeground, keepPlaying, () => completed++);
+                    });
                 }
                 continue;
             }
@@ -1296,12 +1435,17 @@ public class SlotView : MonoBehaviour
             var frameAnimation = WinBox(winAnimationColumns, col, row)?.GetComponent<ImageAnimation>();
             if (frames == null || frames.Count == 0 || frameAnimation == null) continue;
 
-            startAnimations.Add(() => PlayBlbWinFrames(frameAnimation, frames, symbolImage, loopCount, () => completed++));
+            startAnimations.Add(() =>
+            {
+                if (showInForeground) RaiseBlbWinGraphic((RectTransform)frameAnimation.transform);
+                PlayBlbWinFrames(frameAnimation, frames, symbolImage, loopCount, showInForeground, keepPlaying, () => completed++);
+            });
         }
 
         if (startAnimations.Count == 0)
         {
-            yield return new WaitForSeconds(winSymbolLoopDuration);
+            if (onNoAnimation != null) onNoAnimation();
+            else yield return new WaitForSeconds(winSymbolLoopDuration);
             yield break;
         }
 
@@ -1312,19 +1456,34 @@ public class SlotView : MonoBehaviour
         yield return new WaitUntil(() => completed == startAnimations.Count);
     }
 
-    private static void PlayBlbWinFrames(ImageAnimation animation, List<Sprite> frames, Image symbolImage, int loopCount, System.Action onComplete)
+    private static void PlayBlbWinFrames(ImageAnimation animation, List<Sprite> frames, Image symbolImage, int loopCount,
+        bool showInForeground, bool keepPlaying, System.Action onComplete)
     {
         animation.textureArray = frames;
-        animation.doLoopAnimation = loopCount > 1;
+        animation.doLoopAnimation = keepPlaying || loopCount > 1;
         animation.onLoopComplete = loop =>
         {
             if (loop < loopCount) return;
 
             animation.onLoopComplete = null;
+            if (keepPlaying)
+            {
+                onComplete();
+                return;
+            }
+
             animation.doLoopAnimation = false;
             animation.StopAnimation();
-            animation.gameObject.SetActive(false);
-            SetStaticSymbolVisible(symbolImage, true);
+            if (showInForeground && animation.rendererDelegate != null)
+            {
+                // Keep the winner in front until the whole line finishes.
+                animation.rendererDelegate.sprite = symbolImage.sprite;
+            }
+            else
+            {
+                animation.gameObject.SetActive(false);
+                SetStaticSymbolVisible(symbolImage, true);
+            }
             onComplete();
         };
 
@@ -1369,22 +1528,30 @@ public class SlotView : MonoBehaviour
         return track;
     }
 
-    private static void PlayBlbBullWin(SkeletonGraphic graphic, Image symbolImage, System.Action onComplete)
+    private static void PlayBlbBullWin(SkeletonGraphic graphic, Image symbolImage, bool showInForeground,
+        bool keepPlaying, System.Action onComplete)
     {
         // The Spine export names the trigger clip "action".
-        var track = PlayBlbBull(graphic, symbolImage, "action", loop: false);
+        var track = PlayBlbBull(graphic, symbolImage, "action", loop: keepPlaying);
         if (track == null)
         {
             onComplete();
             return;
         }
 
-        track.Complete += _ =>
+        track.Complete += OnFirstComplete;
+
+        void OnFirstComplete(Spine.TrackEntry entry)
         {
-            StopBlbBull(graphic);
-            SetStaticSymbolVisible(symbolImage, true);
+            // A looping track reports each cycle. Only the first completion counts for the handoff.
+            entry.Complete -= OnFirstComplete;
+            if (!keepPlaying && !showInForeground)
+            {
+                StopBlbBull(graphic);
+                SetStaticSymbolVisible(symbolImage, true);
+            }
             onComplete();
-        };
+        }
     }
 
     private static void StopBlbBull(SkeletonGraphic graphic)
@@ -1652,6 +1819,8 @@ public class SlotView : MonoBehaviour
 
     private void KillWinTweens(bool stopCoroutine = true)
     {
+        HideBlbWinLines();
+
         foreach (var tween in winTweens)
         {
             tween?.Kill();
@@ -1704,6 +1873,12 @@ public class SlotView : MonoBehaviour
                 }
             }
         }
+
+        foreach (var restore in restoreBlbWinGraphics)
+        {
+            restore();
+        }
+        restoreBlbWinGraphics.Clear();
 
         DisableColumns(winBoxColumns);
         HideAllWinLineTexts();

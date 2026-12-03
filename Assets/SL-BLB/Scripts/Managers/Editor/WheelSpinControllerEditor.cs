@@ -15,6 +15,7 @@ public class WheelSpinControllerEditor : Editor
     SerializedProperty alignmentOffset;
     SerializedProperty textRadius;
     SerializedProperty faceOutward;
+    SerializedProperty blbWedgeLabelSprites;
 
     private void OnEnable()
     {
@@ -28,6 +29,7 @@ public class WheelSpinControllerEditor : Editor
         alignmentOffset = serializedObject.FindProperty("alignmentOffset");
         textRadius = serializedObject.FindProperty("textRadius");
         faceOutward = serializedObject.FindProperty("faceOutward");
+        blbWedgeLabelSprites = serializedObject.FindProperty("blbWedgeLabelSprites");
     }
 
     public override void OnInspectorGUI()
@@ -53,6 +55,7 @@ public class WheelSpinControllerEditor : Editor
         EditorGUILayout.LabelField("Text Alignment", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(textRadius);
         EditorGUILayout.PropertyField(faceOutward);
+        EditorGUILayout.PropertyField(blbWedgeLabelSprites);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Segments (CLOCKWISE ORDER)", EditorStyles.boldLabel);
@@ -63,6 +66,7 @@ public class WheelSpinControllerEditor : Editor
             SerializedProperty segmentType = segment.FindPropertyRelative("type");
             SerializedProperty featureName = segment.FindPropertyRelative("featureName");
             SerializedProperty valueText = segment.FindPropertyRelative("valueText");
+            SerializedProperty blbWedgeColor = segment.FindPropertyRelative("blbWedgeColor");
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.LabelField($"Segment {i}", EditorStyles.miniBoldLabel);
@@ -86,6 +90,10 @@ public class WheelSpinControllerEditor : Editor
             }
             
             EditorGUILayout.PropertyField(valueText);
+            if (blbWedgeLabelSprites.objectReferenceValue != null)
+            {
+                EditorGUILayout.PropertyField(blbWedgeColor);
+            }
             
             EditorGUILayout.BeginHorizontal();
             GUILayout.FlexibleSpace();

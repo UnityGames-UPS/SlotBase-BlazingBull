@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using DG.Tweening;
 using System;
@@ -11,12 +12,24 @@ public enum WheelSegmentType
     FreeGames
 }
 
+public enum BlbWheelWedgeColor
+{
+    Unassigned,
+    Yellow,
+    Red,
+    Pink,
+    Blue,
+    Green
+}
+
 [Serializable]
 public class WheelSegmentData
 {
     public WheelSegmentType type;
     [Tooltip("Only for FreeGames type")] public string featureName; 
     public TextMeshProUGUI valueText;
+    [Tooltip("Artwork color of this BLB wheel slice, used by the win popup.")]
+    public BlbWheelWedgeColor blbWedgeColor;
     
     [HideInInspector] public double assignedValue;
     public int serverIndex = -1;
@@ -41,6 +54,8 @@ public class WheelSpinController : MonoBehaviour
     [Header("Text Alignment")]
     [SerializeField] private float textRadius = 250f;
     [SerializeField] private bool faceOutward = true;
+    [Tooltip("Sprite asset for BLB wedge labels. Digits use indexes 0-9, and X uses index 10.")]
+    [SerializeField] private TMP_SpriteAsset blbWedgeLabelSprites;
 
     [Header("Spin Settings")]
     [SerializeField] private float spinDuration = 5f;
@@ -103,7 +118,7 @@ public class WheelSpinController : MonoBehaviour
         }
 
         Initialize(segmentCount);
-        SetupSegmentTexts();
+        RefreshSegmentTexts(updateLayout: false);
         return true;
     }
 
@@ -140,6 +155,11 @@ public class WheelSpinController : MonoBehaviour
     [ContextMenu("Setup Segment Texts")]
     public void SetupSegmentTexts()
     {
+        RefreshSegmentTexts(updateLayout: true);
+    }
+
+    private void RefreshSegmentTexts(bool updateLayout)
+    {
         if (segments == null || segments.Count == 0) return;
         
         float angleStep = 360f / segments.Count;
@@ -149,10 +169,11 @@ public class WheelSpinController : MonoBehaviour
             var segment = segments[i];
             if (segment.valueText == null) continue;
             
-            // BLB labels keep the server's casing and the wheel's stacked text layout.
-            if (segment.blbLabel != null)
+            if (segment.blbLabel != null || (blbWedgeLabelSprites != null && segment.type == WheelSegmentType.Multiplier))
             {
-                segment.valueText.text = string.Join("\n", segment.blbLabel.ToCharArray());
+                // Use the authored value for the scene preview until the backend supplies the label.
+                string label = segment.blbLabel ?? segment.assignedValue.ToString(CultureInfo.InvariantCulture) + "X";
+                SetBlbWedgeLabel(segment.valueText, label);
             }
             else if (segment.type == WheelSegmentType.Multiplier)
             {
@@ -176,6 +197,9 @@ public class WheelSpinController : MonoBehaviour
                 segment.valueText.text = "<size= 30>Free</size>\nG\nA\nM\nE\nS";
             }
             
+            // BLB init updates the label values while keeping the scene's wedge alignment.
+            if (!updateLayout) continue;
+
             // Position & Rotation
             float angle = startOffsetAngle - (i * angleStep) - alignmentOffset;
             float rad = angle * Mathf.Deg2Rad;
@@ -188,6 +212,40 @@ public class WheelSpinController : MonoBehaviour
             
             segment.valueText.rectTransform.localRotation = Quaternion.Euler(0, 0, zRot);
         }
+    }
+
+    internal BlbWheelWedgeColor GetBlbWedgeColor(int stopIndex)
+    {
+        if (stopIndex < 0 || stopIndex >= segments.Count) return BlbWheelWedgeColor.Unassigned;
+        return segments[stopIndex]?.blbWedgeColor ?? BlbWheelWedgeColor.Unassigned;
+    }
+
+    internal void SetBlbWedgeLabel(TMP_Text target, string label)
+    {
+        if (blbWedgeLabelSprites != null)
+        {
+            target.spriteAsset = blbWedgeLabelSprites;
+            target.richText = true;
+        }
+        target.text = FormatBlbWedgeLabel(label);
+    }
+
+    private string FormatBlbWedgeLabel(string label)
+    {
+        if (blbWedgeLabelSprites == null) return string.Join("\n", label.ToCharArray());
+
+        var lines = new string[label.Length];
+        for (int i = 0; i < label.Length; i++)
+        {
+            char character = label[i];
+            int spriteIndex;
+            if (character >= '0' && character <= '9') spriteIndex = character - '0';
+            else if (character == 'x' || character == 'X') spriteIndex = 10;
+            else return string.Join("\n", label.ToCharArray());
+
+            lines[i] = $"<sprite={spriteIndex}>";
+        }
+        return string.Join("\n", lines);
     }
 
     #endregion

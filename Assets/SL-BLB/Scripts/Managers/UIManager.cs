@@ -4,6 +4,7 @@ using TMPro;
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine.EventSystems;
 
 public class UIManager : MonoBehaviour
@@ -38,6 +39,37 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text winAmountTextPortrait;
     [SerializeField] private GameObject winTextObjectPortrait;
     [SerializeField] private GameObject goodLuckObjectPortrait;
+
+    [Header("BLB Bonus Wheel")]
+    [SerializeField] private RectTransform blbBonusWheelRoot;
+    [SerializeField] private CanvasGroup blbBonusWheelCanvasGroup;
+    [SerializeField] private RectTransform blbWheelEntranceTarget;
+    [SerializeField] private Button blbWheelStartButton;
+    [SerializeField] private GameObject blbWheelSpinImage;
+    [SerializeField] private GameObject blbWheelPrizeMultiplierImage;
+    [SerializeField] private ImageAnimation blbWheelStartEffect;
+    [SerializeField] private CanvasGroup blbWheelWinPopup;
+    [SerializeField] private RectTransform blbWheelWinObject;
+    [Tooltip("Popup wedge objects in color order: Yellow, Red, Pink, Blue, Green.")]
+    [SerializeField] private GameObject[] blbWheelPopupWedges;
+    [SerializeField] private TMP_Text blbWheelPopupWedgeText;
+    [SerializeField] private TMP_Text blbWheelPrizeText;
+    [SerializeField] private TMP_Text blbWheelBetText;
+    [SerializeField] private TMP_Text blbWheelWinText;
+
+    [Tooltip("Seconds for WheelObj to slide up before either wheel start button becomes tappable.")]
+    [SerializeField, Min(0f)] private float blbWheelEntranceDuration = 0.45f;
+    [Tooltip("Seconds to wait after the wheel lands before opening WinPopup.")]
+    [SerializeField, Min(0f)] private float blbWheelResultDelay = 0.5f;
+    [Tooltip("Final local scale of WinObject after it grows from zero.")]
+    [SerializeField] private Vector3 blbWheelPopupTargetScale = Vector3.one;
+    [Tooltip("Seconds for WinObject to grow from zero to the target scale.")]
+    [SerializeField, Min(0f)] private float blbWheelPopupScaleDuration = 0.35f;
+    [Tooltip("Seconds to keep WinPopup visible after the scale-up finishes.")]
+    [SerializeField, Min(0f)] private float blbWheelPopupHold = 2f;
+    [Tooltip("Seconds for WinPopup and BonusWheel to fade out together before the balance updates and paylines replay.")]
+    [SerializeField, Min(0f)] private float blbWheelPopupFade = 0.35f;
+    private bool blbWheelReady;
 
     [Header("Bonus Wheel")]
     [SerializeField] private WheelSpinController mainWheel;
@@ -330,6 +362,7 @@ public class UIManager : MonoBehaviour
         if (uwpWinTween != null) { uwpWinTween.Kill(); uwpWinTween = null; }
         if (starFountain != null) starFountain.StopStarBurst();
         if (universalWinPopup) universalWinPopup.SetActive(false);
+        if (blbWheelWinPopup != null) blbWheelWinPopup.gameObject.SetActive(false);
 
         if (freeSpinCountContainer) freeSpinCountContainer.SetActive(false);
         StopWheelBonusEffects();
@@ -472,10 +505,11 @@ public class UIManager : MonoBehaviour
         if (expandButtonPortrait) expandButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); OnExpand(); });
         if (shrinkButtonPortrait) shrinkButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); OnShrink(); });
 
-        if (wheelSpinButton) wheelSpinButton.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
-        if (wheelSpinButton2) wheelSpinButton2.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
-        if (wheelSpinButtonPortrait) wheelSpinButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
-        if (wheelSpinButtonPortrait2) wheelSpinButtonPortrait2.onClick.AddListener(() => { AudioManager.Instance?.PlayWheelStart(); OnWheelSpinClicked(); });
+        if (blbWheelStartButton) blbWheelStartButton.onClick.AddListener(OnBlbWheelStartPressed);
+        if (wheelSpinButton) wheelSpinButton.onClick.AddListener(OnWheelSpinClicked);
+        if (wheelSpinButton2) wheelSpinButton2.onClick.AddListener(OnWheelSpinClicked);
+        if (wheelSpinButtonPortrait) wheelSpinButtonPortrait.onClick.AddListener(OnWheelSpinClicked);
+        if (wheelSpinButtonPortrait2) wheelSpinButtonPortrait2.onClick.AddListener(OnWheelSpinClicked);
 
         // Take button for universal win popup
         if (uwpTakeButton) uwpTakeButton.onClick.AddListener(OnUniversalWinTakeButtonClicked);
@@ -627,6 +661,13 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    internal void OnBlbPaidWinAnimationStarted(double winAmount)
+    {
+        UpdateWinDisplay(winAmount);
+        // Show Spin with interaction disabled. Autoplay keeps its Stop control available.
+        SetSpinStopButtonStates(isSpinningState: false, isInteractable: gameManager.isAutoPlaying);
+    }
+
     internal void OnSpinStopping(SpinResult result = null)
     {
         UpdateBalanceDisplay();
@@ -701,6 +742,12 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonPressed()
     {
+        if (gameManager.IsPresentingBlbBonusWheel)
+        {
+            OnBlbWheelStartPressed();
+            return;
+        }
+
         if (gameManager.isAutoPlaying)
         {
             AudioManager.Instance?.PlayAutoplayStop();
@@ -880,6 +927,14 @@ public class UIManager : MonoBehaviour
 
     internal void OnAutoPlayStopped()
     {
+        if (gameManager.IsPresentingBlbBonusWheel) return;
+
+        if (gameManager.currentState == GameState.ShowingWin)
+        {
+            SetSpinStopButtonStates(isSpinningState: false, isInteractable: false);
+            return;
+        }
+
         SetButtonActive(autoSpinStopButton, autoSpinStopButtonPortrait, false);
 
         bool isRoundActive = gameManager.IsSpinning() || gameManager.lastResult != null;
@@ -1403,24 +1458,24 @@ public class UIManager : MonoBehaviour
 
     private void UpdateBlbInfoPagePayouts()
     {
-        // Match each visible paytable row to its server payout key.
-        SetBlbPayoutText(blbRedSevenPayout, "sevenRed");
-        SetBlbPayoutText(blbGreenSevenPayout, "sevenGreen");
-        SetBlbPayoutText(blbBlueSevenPayout, "sevenBlue");
-        SetBlbPayoutText(blbAnySevenPayout, "anySeven");
-        SetBlbPayoutText(blbBarPayout, "bar");
-        SetBlbPayoutText(blbFiveBarPayout, "bar5");
-        SetBlbPayoutText(blbAnyBarPayout, "anyBar");
-        SetBlbPayoutText(blbAnyMixedPayout, "anyMixed");
-        SetBlbPayoutText(blbOneSpinPayout, "spin1");
-        SetBlbPayoutText(blbTwoSpinsPayout, "spin2");
+        // Show the match count beside the current-bet payout for each paytable row.
+        SetBlbPayoutText(blbRedSevenPayout, "sevenRed", 3);
+        SetBlbPayoutText(blbGreenSevenPayout, "sevenGreen", 3);
+        SetBlbPayoutText(blbBlueSevenPayout, "sevenBlue", 3);
+        SetBlbPayoutText(blbAnySevenPayout, "anySeven", 3);
+        SetBlbPayoutText(blbBarPayout, "bar", 3);
+        SetBlbPayoutText(blbFiveBarPayout, "bar5", 3);
+        SetBlbPayoutText(blbAnyBarPayout, "anyBar", 3);
+        SetBlbPayoutText(blbAnyMixedPayout, "anyMixed", 3);
+        SetBlbPayoutText(blbOneSpinPayout, "spin1", 1);
+        SetBlbPayoutText(blbTwoSpinsPayout, "spin2", 2);
     }
 
-    private void SetBlbPayoutText(TMP_Text label, string payoutKey)
+    private void SetBlbPayoutText(TMP_Text label, string payoutKey, int matchCount)
     {
         if (label == null) return;
         label.text = gameManager.TryGetLinePayout(payoutKey, out double payout)
-            ? payout.ToString("0.00#")
+            ? $"X{matchCount}  {payout:0.00#}"
             : string.Empty;
     }
 
@@ -1491,6 +1546,180 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
+    #region BLB Bonus Wheel
+
+    internal bool HasBlbBonusWheelPresentation => blbBonusWheelRoot != null && blbWheelStartButton != null &&
+        blbWheelWinPopup != null && blbWheelPrizeText != null && blbWheelBetText != null && blbWheelWinText != null;
+
+    internal void OnBlbBonusWheelAnimationStarted(double lineWin)
+    {
+        UpdateWinDisplay(lineWin);
+        SetBlbWheelStartInteractable(false);
+    }
+
+    private void SetBlbWheelStartInteractable(bool interactable)
+    {
+        // The same Spin button acts as the wheel start control in both manual play and Autoplay.
+        SetButtonActive(stopButton, stopButtonPortrait, false);
+        SetButtonActive(autoSpinStopButton, autoSpinStopButtonPortrait, false);
+        SetButtonActive(spinButton, spinButtonPortrait, true);
+        SetButtonInteractable(spinButton, spinButtonPortrait, interactable);
+        blbWheelStartButton.interactable = interactable;
+    }
+
+    private void OnBlbWheelStartPressed()
+    {
+        if (!blbWheelReady) return;
+
+        blbWheelReady = false;
+        SetBlbWheelStartInteractable(false);
+        blbWheelStartButton.gameObject.SetActive(false);
+    }
+
+    private void SetBlbWheelMultiplierVisible(bool showMultiplier)
+    {
+        if (blbWheelSpinImage != null) blbWheelSpinImage.SetActive(!showMultiplier);
+        if (blbWheelPrizeMultiplierImage != null) blbWheelPrizeMultiplierImage.SetActive(showMultiplier);
+    }
+
+    private IEnumerator PlayBlbWheelStartEffect()
+    {
+        if (blbWheelStartEffect == null) yield break;
+
+        blbWheelStartEffect.doLoopAnimation = false;
+        blbWheelStartEffect.gameObject.SetActive(true);
+        blbWheelStartEffect.StartAnimation();
+        yield return new WaitUntil(() => blbWheelStartEffect.currentAnimationState == ImageAnimation.ImageState.NONE);
+
+        // Let the final frame render before hiding the effect.
+        yield return null;
+        blbWheelStartEffect.gameObject.SetActive(false);
+    }
+
+    private void SetBlbWheelPopupWedge(WheelSpinController controller, BlbBonusWheelResult award)
+    {
+        if (blbWheelPopupWedges == null) return;
+
+        // The stop index identifies the physical slice even when multipliers repeat.
+        int colorIndex = (int)controller.GetBlbWedgeColor(award.stopIndex) - 1;
+        bool wedgeVisible = colorIndex >= 0 && colorIndex < blbWheelPopupWedges.Length &&
+            blbWheelPopupWedges[colorIndex] != null;
+
+        for (int i = 0; i < blbWheelPopupWedges.Length; i++)
+        {
+            if (blbWheelPopupWedges[i] != null)
+                blbWheelPopupWedges[i].SetActive(wedgeVisible && i == colorIndex);
+        }
+
+        if (blbWheelPopupWedgeText == null) return;
+        if (wedgeVisible)
+        {
+            string label = string.IsNullOrWhiteSpace(award.label)
+                ? award.multiplier.ToString("0.##", CultureInfo.InvariantCulture) + "X"
+                : award.label;
+            controller.SetBlbWedgeLabel(blbWheelPopupWedgeText, label);
+        }
+        blbWheelPopupWedgeText.gameObject.SetActive(wedgeVisible);
+    }
+
+    private static void SetBlbWheelPopupValue(TMP_Text label, double value, string format)
+    {
+        string amount = value.ToString(format, CultureInfo.InvariantCulture);
+        if (label.spriteAsset == null)
+        {
+            label.text = amount;
+            return;
+        }
+
+        var tags = new string[amount.Length];
+        for (int i = 0; i < amount.Length; i++)
+        {
+            char character = amount[i];
+            int spriteIndex;
+            if (character >= '0' && character <= '9') spriteIndex = character - '0';
+            else if (character == '.') spriteIndex = 10;
+            else
+            {
+                label.text = amount;
+                return;
+            }
+            tags[i] = $"<sprite={spriteIndex}>";
+        }
+
+        label.richText = true;
+        label.text = string.Concat(tags);
+    }
+
+    internal IEnumerator PlayBlbBonusWheel(WheelSpinController controller, SpinResult result)
+    {
+        if (blbBonusWheelCanvasGroup != null) blbBonusWheelCanvasGroup.alpha = 1f;
+        SetBlbWheelMultiplierVisible(false);
+        blbWheelStartButton.gameObject.SetActive(true);
+        blbBonusWheelRoot.gameObject.SetActive(true);
+
+        // The backgrounds stay in place while the wheel contents slide in.
+        if (blbWheelEntranceTarget != null && blbWheelEntranceDuration > 0f)
+        {
+            Vector2 shownPosition = blbWheelEntranceTarget.anchoredPosition;
+            blbWheelEntranceTarget.anchoredPosition = shownPosition - Vector2.up * blbBonusWheelRoot.rect.height;
+            yield return blbWheelEntranceTarget.DOAnchorPos(shownPosition, blbWheelEntranceDuration)
+                .SetEase(Ease.OutCubic).SetLink(blbBonusWheelRoot.gameObject).WaitForCompletion();
+            blbWheelEntranceTarget.anchoredPosition = shownPosition;
+        }
+
+        // Even in Autoplay, only the player can start the awarded wheel.
+        blbWheelReady = true;
+        SetBlbWheelStartInteractable(true);
+        yield return new WaitUntil(() => !blbWheelReady);
+
+        var award = result.blbBonusWheel;
+        bool wheelLanded = false;
+        SetBlbWheelMultiplierVisible(true);
+        StartCoroutine(PlayBlbWheelStartEffect());
+        controller.SpinToIndex(award.stopIndex, () =>
+        {
+            UpdateWinDisplay(result.winAmount);
+            wheelLanded = true;
+        });
+        yield return new WaitUntil(() => wheelLanded);
+        if (blbWheelResultDelay > 0f) yield return new WaitForSeconds(blbWheelResultDelay);
+
+        SetBlbWheelPopupWedge(controller, award);
+        SetBlbWheelPopupValue(blbWheelPrizeText, award.multiplier, "0.##");
+        SetBlbWheelPopupValue(blbWheelBetText, result.totalBet, "0.00#");
+        SetBlbWheelPopupValue(blbWheelWinText, award.winAmount, "0.00#");
+        blbWheelWinPopup.alpha = 1f;
+        bool scalePopup = blbWheelWinObject != null && blbWheelPopupScaleDuration > 0f;
+        if (blbWheelWinObject != null)
+        {
+            blbWheelWinObject.localScale = scalePopup ? Vector3.zero : blbWheelPopupTargetScale;
+        }
+        blbWheelWinPopup.gameObject.SetActive(true);
+
+        // The backdrop appears immediately, and the hold starts after the win artwork scales in.
+        if (scalePopup)
+        {
+            yield return blbWheelWinObject.DOScale(blbWheelPopupTargetScale, blbWheelPopupScaleDuration)
+                .SetEase(Ease.OutCubic).SetLink(blbWheelWinPopup.gameObject).WaitForCompletion();
+        }
+        if (blbWheelPopupHold > 0f) yield return new WaitForSeconds(blbWheelPopupHold);
+        if (blbWheelPopupFade > 0f)
+        {
+            Sequence fade = DOTween.Sequence().SetLink(blbWheelWinPopup.gameObject);
+            fade.Append(blbWheelWinPopup.DOFade(0f, blbWheelPopupFade));
+            if (blbBonusWheelCanvasGroup != null)
+            {
+                fade.Join(blbBonusWheelCanvasGroup.DOFade(0f, blbWheelPopupFade));
+            }
+            yield return fade.WaitForCompletion();
+        }
+
+        blbWheelWinPopup.gameObject.SetActive(false);
+        blbBonusWheelRoot.gameObject.SetActive(false);
+    }
+
+    #endregion
+
     #region Bonus Game
 
     internal void TriggerUSpinBonus(USpinResultData resultData, System.Action onComplete)
@@ -1502,6 +1731,10 @@ public class UIManager : MonoBehaviour
 
     private void OnWheelSpinClicked()
     {
+        // The scene still references ClickToStartSpin in the legacy button list.
+        if (gameManager.IsPresentingBlbBonusWheel) return;
+
+        AudioManager.Instance?.PlayWheelStart();
         if (wheelSpinTriggered) return;
         wheelSpinTriggered = true;
         SetButtonInteractable(wheelSpinButton, wheelSpinButtonPortrait, false);

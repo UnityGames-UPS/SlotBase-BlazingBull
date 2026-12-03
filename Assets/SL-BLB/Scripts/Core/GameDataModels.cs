@@ -209,6 +209,7 @@ public class ServerPayload
     public double totalBet;
     public bool capped;
     public List<ServerBlbLineWin> lineWins;
+    public ServerBlbBonusWheelResult bonusWheel;
 
     // Legacy CNY fields.
     public double grandTotalWin;
@@ -232,6 +233,19 @@ public class ServerBlbLineWin
     public int doubleCount;
     public double lineMultiplier;
     public double win;                       // Server-calculated cash payout for this line.
+}
+
+[Serializable]
+public class ServerBlbBonusWheelResult
+{
+    public bool triggered;
+    public List<int> lineIndexes;           // Zero-based indexes into the init paylines.
+    public List<ServerPosition> positions;  // Cells that triggered the wheel across those paylines.
+    public int stopIndex = -1;             // Zero-based index into the init wheel segments.
+    public double? multiplier;
+    public string label;
+    public double? win;                    // Server-calculated wheel payout.
+    public bool prizesKnown;
 }
 
 [Serializable]
@@ -409,6 +423,7 @@ public class SpinResult
     public double lineWin;
     public double totalBet;
     public bool capped;
+    public BlbBonusWheelResult blbBonusWheel; // Assigned when the server returns a usable wheel award.
 
     public FreeSpinData freeSpinData;
     public ScatterData scatterData;
@@ -449,6 +464,18 @@ public class WinLine
     public int symbolId;         // Legacy CNY symbol ID. BLB uses landed cell IDs.
     public List<int> positions;  // Flat positions: row * reel count + col.
     public double winAmount;
+}
+
+[Serializable]
+public class BlbBonusWheelResult
+{
+    public List<int> lineIndexes;
+    public List<int> positions; // Flat positions: row * reel count + col.
+    public int stopIndex;
+    public double multiplier;
+    public string label;
+    public double winAmount;
+    public bool prizesKnown;
 }
 
 [Serializable]
@@ -702,7 +729,7 @@ public static class InitDataConverter
     }
 
     /// <summary>
-    /// Converts a successful Blazing Bull paid spin to the client result.
+    /// Converts a successful Blazing Bull paid spin, including any wheel award, to the client result.
     /// </summary>
     internal static SpinResult ConvertBlbSpinResult(ServerSpinResponse serverResponse, GameConfig gameConfig)
     {
@@ -736,6 +763,7 @@ public static class InitDataConverter
             totalBet = payload.totalBet,
             capped = payload.capped,
             winLines = ConvertBlbWinningLines(payload.lineWins, gameConfig),
+            blbBonusWheel = ConvertBlbBonusWheelResult(payload.bonusWheel, gameConfig),
             playerData = new PlayerData { balance = serverResponse.player.balance.Value }
         };
     }
@@ -756,13 +784,12 @@ public static class InitDataConverter
             var positions = new List<int>(line.positions.Count);
             foreach (var position in line.positions)
             {
-                if (position == null || position.row < 0 || position.row >= gameConfig.rowCount ||
-                    position.col < 0 || position.col >= gameConfig.reelCount)
+                if (!IsBlbPositionOnGrid(position, gameConfig))
                 {
                     throw new ArgumentException($"Blazing Bull line {line.lineIndex} contains a cell outside the grid.", nameof(serverLines));
                 }
 
-                positions.Add(position.row * gameConfig.reelCount + position.col);
+                positions.Add(FlattenBlbPosition(position, gameConfig));
             }
 
             winLines.Add(new WinLine
@@ -775,6 +802,60 @@ public static class InitDataConverter
         }
 
         return winLines;
+    }
+
+    private static BlbBonusWheelResult ConvertBlbBonusWheelResult(ServerBlbBonusWheelResult serverWheel, GameConfig gameConfig)
+    {
+        if (serverWheel?.triggered != true) return null;
+
+        // Keep the paid spin and settled balance usable if the wheel cannot be presented.
+        int segmentCount = gameConfig.bonusWheel?.segments?.Count ?? 0;
+        if (serverWheel.stopIndex < 0 || serverWheel.stopIndex >= segmentCount)
+        {
+            UnityEngine.Debug.LogWarning("[BLB] Bonus wheel result has a stop index outside the configured wheel.");
+            return null;
+        }
+
+        if (serverWheel.lineIndexes == null || serverWheel.lineIndexes.Count == 0 ||
+            serverWheel.lineIndexes.Any(index => index < 0 || index >= gameConfig.paylineCount) ||
+            serverWheel.positions == null || serverWheel.positions.Count == 0 ||
+            serverWheel.positions.Any(position => !IsBlbPositionOnGrid(position, gameConfig)))
+        {
+            UnityEngine.Debug.LogWarning("[BLB] Bonus wheel result is missing valid trigger paylines or grid positions.");
+            return null;
+        }
+
+        double multiplier = serverWheel.multiplier ?? double.NaN;
+        double winAmount = serverWheel.win ?? double.NaN;
+        if (double.IsNaN(multiplier) || double.IsInfinity(multiplier) || multiplier < 0 ||
+            double.IsNaN(winAmount) || double.IsInfinity(winAmount) || winAmount < 0)
+        {
+            UnityEngine.Debug.LogWarning("[BLB] Bonus wheel result is missing a valid multiplier or payout.");
+            return null;
+        }
+
+        return new BlbBonusWheelResult
+        {
+            lineIndexes = serverWheel.lineIndexes.Distinct().ToList(),
+            positions = serverWheel.positions.Select(position => FlattenBlbPosition(position, gameConfig)).Distinct().ToList(),
+            stopIndex = serverWheel.stopIndex,
+            multiplier = multiplier,
+            label = serverWheel.label,
+            winAmount = winAmount,
+            // Awarded results can still carry false, so keep the flag as metadata.
+            prizesKnown = serverWheel.prizesKnown
+        };
+    }
+
+    private static bool IsBlbPositionOnGrid(ServerPosition position, GameConfig gameConfig)
+    {
+        return position != null && position.row >= 0 && position.row < gameConfig.rowCount &&
+            position.col >= 0 && position.col < gameConfig.reelCount;
+    }
+
+    private static int FlattenBlbPosition(ServerPosition position, GameConfig gameConfig)
+    {
+        return position.row * gameConfig.reelCount + position.col;
     }
 
     /// <summary>

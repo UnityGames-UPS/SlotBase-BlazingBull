@@ -21,6 +21,8 @@ public class OCController : MonoBehaviour
     [SerializeField] private GameObject portraitBackground;
     [SerializeField] private GameObject wheelLandscapeBackground;
     [SerializeField] private GameObject wheelPortraitBackground;
+    [SerializeField] private GameObject winLandscapeBackground;
+    [SerializeField] private GameObject winPortraitBackground;
 
     [Header("Canvas Scaler Resolutions")]
     [SerializeField] private Vector2 landscapeReferenceResolution = new Vector2(1920f, 1080f);
@@ -127,6 +129,16 @@ public class OCController : MonoBehaviour
         if (wheelPortraitBackground != null)
         {
             wheelPortraitBackground.SetActive(isMobilePortrait);
+        }
+
+        // Toggle the WinPopup background for the current layout.
+        if (winLandscapeBackground != null)
+        {
+            winLandscapeBackground.SetActive(!isMobilePortrait);
+        }
+        if (winPortraitBackground != null)
+        {
+            winPortraitBackground.SetActive(isMobilePortrait);
         }
 
         // 3. Update Canvas Scaler Reference Resolution

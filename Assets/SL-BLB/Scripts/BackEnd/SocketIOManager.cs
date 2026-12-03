@@ -441,14 +441,9 @@ public class SocketIOManager : MonoBehaviour
     {
       var syncData = JsonConvert.DeserializeObject<BalanceSyncData>(jsonData);
 
-      if (gameManager != null && gameManager.playerData != null)
+      if (gameManager != null)
       {
-        gameManager.playerData.balance = syncData.balance;
-
-        if (uiManager != null)
-        {
-          uiManager.UpdateBalanceDisplay();
-        }
+        gameManager.OnBalanceSyncReceived(syncData.balance);
       }
     }
     catch (Exception e)

@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
     private Coroutine spinCoroutine;
     private bool stopRequested;
     private bool waitingForSpecialWin;
+    internal bool IsPresentingBlbBonusWheel { get; private set; }
 
     #region Initialization
 
@@ -262,6 +263,20 @@ public class GameManager : MonoBehaviour
         {
             if (currentSpinSpeed == SpinSpeed.QuickSpin || stopRequested)
             {
+                if (CanPresentBlbBonusWheel(lastResult) || ShouldPresentBlbPaidWin(lastResult))
+                {
+                    // Start the win presentation when the last reel actually settles.
+                    SpinResult result = lastResult;
+                    slotView.QuickStop(result.resultMatrix, () =>
+                    {
+                        if (currentState == GameState.Stopping && lastResult == result)
+                        {
+                            OnReelsStoppedComplete();
+                        }
+                    });
+                    yield break;
+                }
+
                 slotView.QuickStop(lastResult.resultMatrix);
 
                 // Wait for the snap animation to settle before processing result
@@ -283,6 +298,12 @@ public class GameManager : MonoBehaviour
 
     private void OnReelsStoppedComplete()
     {
+        if (CanPresentBlbBonusWheel(lastResult))
+        {
+            spinCoroutine = StartCoroutine(PresentBlbBonusWheel(lastResult));
+            return;
+        }
+
         if (lastResult != null)
         {
             double featureDeferredWin = lastResult.GetTotalFeatureDeferredWins();
@@ -295,7 +316,14 @@ public class GameManager : MonoBehaviour
             };
         }
 
-        if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
+        if (slotView != null && ShouldPresentBlbPaidWin(lastResult))
+        {
+            // Keep the settled balance in the model and reveal it after the all-lines pass.
+            currentState = GameState.ShowingWin;
+            uiManager.OnBlbPaidWinAnimationStarted(lastResult.winAmount);
+            slotView.ShowWinLineAnimation(lastResult.winLines, OnBlbPaidWinAnimationComplete);
+        }
+        else if (slotView != null && lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
         {
             if (ShouldShowBigWinPopup(lastResult))
             {
@@ -319,6 +347,73 @@ public class GameManager : MonoBehaviour
             uiManager.OnSpinStopping(lastResult);
             currentState = GameState.Idle;
             OnWinAnimationComplete();
+        }
+    }
+
+    #region BLB Bonus Wheel
+
+    private bool CanPresentBlbBonusWheel(SpinResult result)
+    {
+        return gameConfig?.bonusWheel != null && !isInFreeSpins && result?.blbBonusWheel != null &&
+            result.playerData != null && slotView != null && blbWheelController != null &&
+            uiManager.HasBlbBonusWheelPresentation;
+    }
+
+    private IEnumerator PresentBlbBonusWheel(SpinResult result)
+    {
+        IsPresentingBlbBonusWheel = true;
+        currentState = GameState.ShowingWin;
+        uiManager.OnBlbBonusWheelAnimationStarted(result.lineWin);
+
+        bool openingAnimationDone = false;
+        slotView.ShowWinLineAnimation(result.winLines, () => openingAnimationDone = true, result.blbBonusWheel);
+        yield return new WaitUntil(() => openingAnimationDone);
+
+        yield return uiManager.PlayBlbBonusWheel(blbWheelController, result);
+
+        // The server has already settled the wheel award. Reveal that balance after the popup fades.
+        playerData = result.playerData;
+        uiManager.UpdateBalanceDisplay();
+        if (isAutoPlaying)
+        {
+            // Let every paid and wheel-triggering line finish before charging the next bet.
+            bool replayDone = false;
+            slotView.ReplayBlbBonusWheelWinLines(result, () => replayDone = true);
+            yield return new WaitUntil(() => replayDone);
+        }
+        else
+        {
+            slotView.ReplayBlbBonusWheelWinLines(result);
+        }
+
+        IsPresentingBlbBonusWheel = false;
+        spinCoroutine = null;
+        ProcessSpinResult();
+    }
+
+    #endregion
+
+    private bool ShouldPresentBlbPaidWin(SpinResult result)
+    {
+        return gameConfig?.bonusWheel != null && !isInFreeSpins &&
+            result != null && result.winAmount > 0 && result.winLines?.Count > 0;
+    }
+
+    private void OnBlbPaidWinAnimationComplete()
+    {
+        // A disconnect can end the presentation before the reel animation callback.
+        if (currentState != GameState.ShowingWin) return;
+
+        currentState = GameState.Stopping;
+        if (isAutoPlaying)
+        {
+            // Reveal the balance before the existing delay to the next autoplay spin.
+            uiManager.UpdateBalanceDisplay();
+            spinCoroutine = StartCoroutine(DelayBeforeNextRound());
+        }
+        else
+        {
+            ProcessSpinResult();
         }
     }
 
@@ -748,8 +843,32 @@ public class GameManager : MonoBehaviour
 
     #region Connection Events
 
+    internal void OnBalanceSyncReceived(double balance)
+    {
+        if (playerData == null) return;
+
+        playerData.balance = balance;
+        if (gameConfig?.bonusWheel != null && lastResult?.playerData != null)
+        {
+            // Keep finalization from restoring an older balance after a server sync.
+            lastResult.playerData.balance = balance;
+        }
+
+        // A BLB balance sync can arrive before the reels settle. Keep the on-screen post-bet amount until presentation.
+        bool isBlbSpinInFlight = gameConfig?.bonusWheel != null && IsSpinning();
+        if (currentState != GameState.ShowingWin && !isBlbSpinInFlight) uiManager?.UpdateBalanceDisplay();
+    }
+
     internal void OnDisconnected()
     {
+        if (IsPresentingBlbBonusWheel)
+        {
+            // The wheel result is already here. Let the local presentation finish and stop future bets.
+            if (isAutoPlaying) StopAutoPlay();
+            return;
+        }
+
+        bool wasShowingWin = currentState == GameState.ShowingWin;
         if (spinCoroutine != null)
         {
             StopCoroutine(spinCoroutine);
@@ -763,6 +882,13 @@ public class GameManager : MonoBehaviour
         }
 
         currentState = GameState.Idle;
+        if (wasShowingWin)
+        {
+            // The paid result is already settled. Release the HUD before reconnecting.
+            lastResult = null;
+            uiManager.OnSpinCompleted();
+        }
+
         // Note: The disconnection popup is shown by SocketIOManager.OnSocketDisconnected()
         // to avoid duplicates. GameManager only cleans up state here.
     }
