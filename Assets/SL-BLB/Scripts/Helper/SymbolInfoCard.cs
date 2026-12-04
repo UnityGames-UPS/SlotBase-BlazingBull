@@ -13,7 +13,7 @@ public class SymbolInfoCard : MonoBehaviour
     [Header("Pointer Sprites")]
     [Tooltip("Sprite used when card is on the RIGHT side of symbol (1st & 2nd reel - pointer points left)")]
     [SerializeField] private Sprite rightSideCardSprite;
-    [Tooltip("Sprite used when card is on the LEFT side of symbol (3rd, 4th, 5th reel - pointer points right)")]
+    [Tooltip("Sprite used when card is on the LEFT side of symbol (3rd reel - pointer points right)")]
     [SerializeField] private Sprite leftSideCardSprite;
 
     [Tooltip("Alternative inspector alias for pointer pointing left (used for right side placement)")]
@@ -81,7 +81,7 @@ public class SymbolInfoCard : MonoBehaviour
 
         // 1. Position Card based on Reel / Slot Column Index
         // Columns 0 & 1 (1st and 2nd slot): RIGHT side of symbol
-        // Columns 2, 3, 4 (3rd, 4th, 5th slot): LEFT side of symbol
+        // Column 2 (3rd reel): LEFT side of symbol
         Vector3 symbolWorldPos = symbolRect != null ? symbolRect.position : transform.position;
         Vector3 localPos = transform.parent != null ? transform.parent.InverseTransformPoint(symbolWorldPos) : symbolWorldPos;
 
@@ -131,27 +131,13 @@ public class SymbolInfoCard : MonoBehaviour
     {
         if (infoText == null) return;
 
-        SymbolInfo symbolInfo = null;
-        if (gameManager != null && gameManager.gameConfig != null && gameManager.gameConfig.symbols != null)
-        {
-            symbolInfo = gameManager.gameConfig.symbols.Find(s => s.id == symbolId);
-        }
-
-        if (gameManager?.gameConfig?.bonusWheel != null)
-        {
-            SetupBlbCardContent(symbolInfo, gameManager);
-            return;
-        }
-
-        SetupLegacyCnyCardContent(symbolId, symbolInfo, gameManager);
-    }
-
-    private void SetupBlbCardContent(SymbolInfo symbol, GameManager gameManager)
-    {
         infoText.alignment = TextAlignmentOptions.Center;
         infoText.textWrappingMode = TextWrappingModes.Normal;
 
-        if (symbol == null)
+        var config = gameManager?.gameConfig;
+        var symbol = config?.symbols?.Find(entry => entry.id == symbolId);
+        var wheel = config?.bonusWheel;
+        if (symbol == null || wheel == null)
         {
             infoText.text = string.Empty;
             return;
@@ -160,11 +146,10 @@ public class SymbolInfoCard : MonoBehaviour
         // DOUBLE modifies the line win. Show the rule for every doubled symbol.
         if (symbol.doubled)
         {
-            infoText.text = $"DOUBLE multiplies the line win by {gameManager.gameConfig.doubleFactor:0.###}.";
+            infoText.text = $"DOUBLE multiplies the line win by {config.doubleFactor:0.###}.";
             return;
         }
 
-        var wheel = gameManager.gameConfig.bonusWheel;
         if (symbol.id == wheel.symbolId)
         {
             var lines = new List<string>(3);
@@ -190,80 +175,6 @@ public class SymbolInfoCard : MonoBehaviour
         }
 
         infoText.text = symbol.description ?? string.Empty;
-    }
-
-    // Legacy CNY uses symbol-specific payout arrays and special-symbol messages.
-    private void SetupLegacyCnyCardContent(int symbolId, SymbolInfo symbolInfo, GameManager gameManager)
-    {
-        string symbolNameLower = symbolInfo != null ? (symbolInfo.name ?? "").ToLower() : "";
-
-        // Check if special symbol: Wild (ID 10), USpin (ID 11), MoneyBag (ID 12)
-        bool isWild = (symbolId == 10) || (symbolInfo != null && symbolInfo.isWild) || symbolNameLower.Contains("wild");
-        bool isUSpin = (symbolId == 11) || symbolNameLower.Contains("uspin");
-        bool isMoneyBag = (symbolId == 12) || symbolNameLower.Contains("moneybag") || symbolNameLower.Contains("money bag");
-
-        if (isWild || isUSpin || isMoneyBag)
-        {
-            // SPECIAL SYMBOL: Text alignment CENTER
-            infoText.alignment = TextAlignmentOptions.Center;
-            infoText.enableWordWrapping = true;
-if (isUSpin)
-{
-    infoText.text = "3 U-Spin symbols trigger the Wheel Bonus feature.";
-}
-else if (isMoneyBag)
-{
-    infoText.text = "3 Money Bag symbols trigger the Money Bag Collect feature.";
-}
-else if (isWild)
-{
-    infoText.text = "Substitutes for all symbols except U-Spin and Money Bag.";
-}
-        }
-        else
-        {
-            // NORMAL SYMBOL: Text alignment FLUSH
-            infoText.alignment = TextAlignmentOptions.Flush;
-            infoText.enableWordWrapping = false;
-
-            double betFactor = 1.0;
-            if (gameManager != null)
-            {
-                if (gameManager.currentBetAmount > 0)
-                {
-                    betFactor = gameManager.currentBetAmount;
-                }
-                else if (gameManager.gameConfig != null && gameManager.gameConfig.availableBets != null &&
-                         gameManager.gameConfig.availableBets.Count > gameManager.currentBetIndex &&
-                         gameManager.currentBetIndex >= 0)
-                {
-                    betFactor = gameManager.gameConfig.availableBets[gameManager.currentBetIndex];
-                }
-                else
-                {
-                    betFactor = gameManager.currentBetIndex + 1;
-                }
-            }
-
-            if (symbolInfo != null && symbolInfo.multipliers != null && symbolInfo.multipliers.Count > 0)
-            {
-                List<string> lines = new List<string>();
-                int currentMatch = 5;
-
-                for (int m = 0; m < symbolInfo.multipliers.Count; m++)
-                {
-                    double payout = symbolInfo.multipliers[m] * betFactor;
-                    lines.Add($"<color=#FFC700>X{currentMatch}</color>   {payout.ToString("0.###")}");
-                    currentMatch--;
-                }
-
-                infoText.text = string.Join("\n", lines);
-            }
-            else
-            {
-                infoText.text = "";
-            }
-        }
     }
 
     public void HideCard()

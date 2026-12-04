@@ -383,6 +383,13 @@ public class SocketIOManager : MonoBehaviour
       return;
     }
 
+    GameConfig gameConfig = gameManager?.gameConfig;
+    if (gameConfig?.bonusWheel == null)
+    {
+      Debug.LogWarning("[SocketIO] Ignoring spin result received before Blazing Bull initialization.");
+      return;
+    }
+
     Debug.Log($"[SocketIO] Result received: {jsonData}");
 
     try
@@ -395,24 +402,7 @@ public class SocketIOManager : MonoBehaviour
         return;
       }
 
-      GameConfig gameConfig = gameManager.gameConfig;
-
-      // The init configuration identifies BLB even when the wheel did not trigger.
-      SpinResult result;
-      if (gameConfig?.bonusWheel != null)
-      {
-        result = InitDataConverter.ConvertBlbSpinResult(serverResponse, gameConfig);
-      }
-      else
-      {
-        result = InitDataConverter.ConvertServerResponseToSpinResult(
-            serverResponse,
-            gameManager.playerData.balance,
-            gameManager.currentBetAmount,
-            gameConfig
-        );
-      }
-
+      SpinResult result = InitDataConverter.ConvertBlbSpinResult(serverResponse, gameConfig);
       result.playerData.currentBetIndex = gameManager.currentBetIndex;
 
       gameManager.OnSpinResultReceived(result);

@@ -5,12 +5,6 @@ using DG.Tweening;
 using System;
 using TMPro;
 
-public enum WheelSegmentType
-{
-    Multiplier,
-    FreeGames
-}
-
 public enum BlbWheelWedgeColor
 {
     Unassigned,
@@ -24,14 +18,11 @@ public enum BlbWheelWedgeColor
 [Serializable]
 public class WheelSegmentData
 {
-    public WheelSegmentType type;
-    [Tooltip("Only for FreeGames type")] public string featureName; 
     public TextMeshProUGUI valueText;
     [Tooltip("Artwork color of this BLB wheel slice, used by the win popup.")]
     public BlbWheelWedgeColor blbWedgeColor;
     
     [HideInInspector] public double assignedValue;
-    public int serverIndex = -1;
 
     // BLB supplies the label at runtime. Keep it for subsequent layout refreshes.
     [NonSerialized] internal string blbLabel;
@@ -60,8 +51,6 @@ public class WheelSpinController : MonoBehaviour
     [SerializeField] private float spinDuration = 5f;
     [SerializeField] private int extraSpins = 4;
     [SerializeField] private Ease spinEase = Ease.OutCubic;
-    [Tooltip("Play the BLB rolling and landing cues for this wheel.")]
-    [SerializeField] private bool useBlbGameplaySounds;
     [Tooltip("Fine-tune the landing position. Positive shifts clockwise.")]
     [SerializeField] private float alignmentOffset = 0f;
 
@@ -114,7 +103,6 @@ public class WheelSpinController : MonoBehaviour
         {
             var localSegment = segments[i];
             var serverSegment = serverSegments[i];
-            localSegment.type = WheelSegmentType.Multiplier;
             localSegment.assignedValue = serverSegment.multiplier;
             localSegment.blbLabel = serverSegment.label;
         }
@@ -122,36 +110,6 @@ public class WheelSpinController : MonoBehaviour
         Initialize(segmentCount);
         RefreshSegmentTexts(updateLayout: false);
         return true;
-    }
-
-    // Legacy CNY init data includes explicit slice indices and free-game awards.
-    public void OverrideSegmentsWithData(List<USpinSegment> serverSegments)
-    {
-        if (serverSegments == null || segments == null) return;
-
-        foreach (var serverSeg in serverSegments)
-        {
-            if (serverSeg.sliceIndex >= 0 && serverSeg.sliceIndex < segments.Count)
-            {
-                var localSeg = segments[serverSeg.sliceIndex];
-                localSeg.serverIndex = serverSeg.sliceIndex;
-                localSeg.blbLabel = null;
-                
-                if (serverSeg.type == "MULTIPLIER")
-                {
-                    localSeg.type = WheelSegmentType.Multiplier;
-                    localSeg.assignedValue = serverSeg.multiplier;
-                }
-                else if (serverSeg.type == "FREE_GAMES")
-                {
-                    localSeg.type = WheelSegmentType.FreeGames;
-                    localSeg.assignedValue = serverSeg.freeGames;
-                }
-            }
-        }
-
-        // Re-align and re-format texts based on the new data
-        SetupSegmentTexts();
     }
 
     [ContextMenu("Setup Segment Texts")]
@@ -169,36 +127,12 @@ public class WheelSpinController : MonoBehaviour
         for (int i = 0; i < segments.Count; i++)
         {
             var segment = segments[i];
-            if (segment.valueText == null) continue;
-            
-            if (segment.blbLabel != null || (blbWedgeLabelSprites != null && segment.type == WheelSegmentType.Multiplier))
-            {
-                // Use the authored value for the scene preview until the backend supplies the label.
-                string label = segment.blbLabel ?? segment.assignedValue.ToString(CultureInfo.InvariantCulture) + "X";
-                SetBlbWedgeLabel(segment.valueText, label);
-            }
-            else if (segment.type == WheelSegmentType.Multiplier)
-            {
-                string valStr = "";
-                if (segment.assignedValue > 0)
-                {
-                    valStr = segment.assignedValue.ToString() + "X";
-                }
-                else
-                {
-                    string currentText = segment.valueText.text != null ? segment.valueText.text.Replace("\n", "").Replace("X", "").Trim() : "";
-                    if (string.IsNullOrEmpty(currentText) || currentText.Contains("Free") || currentText.Contains("<")) currentText = "20";
-                    valStr = currentText + "X";
-                }
-                
-                char[] chars = valStr.ToCharArray();
-                segment.valueText.text = string.Join("\n", chars);
-            }
-            else if (segment.type == WheelSegmentType.FreeGames)
-            {
-                segment.valueText.text = "<size= 30>Free</size>\nG\nA\nM\nE\nS";
-            }
-            
+            if (segment?.valueText == null) continue;
+
+            // Use the authored value for the scene preview until the backend supplies the label.
+            string label = segment.blbLabel ?? segment.assignedValue.ToString(CultureInfo.InvariantCulture) + "X";
+            SetBlbWedgeLabel(segment.valueText, label);
+
             // BLB init updates the label values while keeping the scene's wedge alignment.
             if (!updateLayout) continue;
 
@@ -257,7 +191,6 @@ public class WheelSpinController : MonoBehaviour
         if (isSpinning) return;
         isSpinning = true;
         currentTargetIndex = targetIndex;
-        if (!useBlbGameplaySounds) AudioManager.Instance?.PlayWheelStart();
 
         // 1. Calculate the angle for the target segment relative to the wheel's local zero
         float targetSegmentAngle = (targetIndex * segmentAngle) + alignmentOffset;
@@ -294,28 +227,7 @@ public class WheelSpinController : MonoBehaviour
             RotateMode.FastBeyond360
         ).SetEase(spinEase);
 
-        if (useBlbGameplaySounds)
-        {
-            AudioManager.Instance?.PlayBlbWheelRolling();
-        }
-        else
-        {
-            // CNY ticks as each segment passes the pointer.
-            float lastAngle = wheelRect.localEulerAngles.z;
-            float accumulatedAngleChange = 0f;
-            float anglePerSegment = segments != null && segments.Count > 0 ? 360f / segments.Count : 20f;
-            spinTween.OnUpdate(() =>
-            {
-                float currentAngle = wheelRect.localEulerAngles.z;
-                accumulatedAngleChange += Mathf.Abs(Mathf.DeltaAngle(lastAngle, currentAngle));
-                if (accumulatedAngleChange >= anglePerSegment)
-                {
-                    accumulatedAngleChange %= anglePerSegment;
-                    AudioManager.Instance?.PlayWheelSegmentTick();
-                }
-                lastAngle = currentAngle;
-            });
-        }
+        AudioManager.Instance?.PlayBlbWheelRolling();
 
         spinTween.OnComplete(() =>
         {
@@ -324,11 +236,8 @@ public class WheelSpinController : MonoBehaviour
             spinTween = null;
             isSpinning = false;
 
-            if (useBlbGameplaySounds)
-            {
-                AudioManager.Instance?.StopBlbWheelRolling();
-                AudioManager.Instance?.PlayBlbWheelStop();
-            }
+            AudioManager.Instance?.StopBlbWheelRolling();
+            AudioManager.Instance?.PlayBlbWheelStop();
 
             onComplete?.Invoke();
         });
@@ -341,7 +250,7 @@ public class WheelSpinController : MonoBehaviour
         spinTween?.Kill();
         spinTween = null;
         isSpinning = false;
-        if (useBlbGameplaySounds) AudioManager.Instance?.StopBlbWheelRolling();
+        AudioManager.Instance?.StopBlbWheelRolling();
     }
 
 
