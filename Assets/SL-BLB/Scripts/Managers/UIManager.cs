@@ -326,6 +326,7 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         OrientationChange.OnOrientationChanged -= HandleOrientationChangedForWheelButtons;
+        AudioManager.Instance?.StopBlbWheelMusic();
     }
 
     private void HandleOrientationChangedForWheelButtons(OrientationChange.OrientationMode mode, int width, int height)
@@ -505,7 +506,8 @@ public class UIManager : MonoBehaviour
         if (expandButtonPortrait) expandButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); OnExpand(); });
         if (shrinkButtonPortrait) shrinkButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); OnShrink(); });
 
-        if (blbWheelStartButton) blbWheelStartButton.onClick.AddListener(OnBlbWheelStartPressed);
+        if (blbWheelStartButton)
+            blbWheelStartButton.onClick.AddListener(() => OnBlbWheelStartPressed(fromWheelHotspot: true));
         if (wheelSpinButton) wheelSpinButton.onClick.AddListener(OnWheelSpinClicked);
         if (wheelSpinButton2) wheelSpinButton2.onClick.AddListener(OnWheelSpinClicked);
         if (wheelSpinButtonPortrait) wheelSpinButtonPortrait.onClick.AddListener(OnWheelSpinClicked);
@@ -526,19 +528,19 @@ public class UIManager : MonoBehaviour
 
     private void SetupAutoPlayPanel()
     {
-        if (autoPlay10Button)       autoPlay10Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(10); });
-        if (autoPlay50Button)       autoPlay50Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(50); });
-        if (autoPlay100Button)      autoPlay100Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(100); });
-        if (autoPlay200Button)      autoPlay200Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(200); });
-        if (autoPlay500Button)      autoPlay500Button.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(500); });
-        if (autoPlayInfiniteButton) autoPlayInfiniteButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(-1); });
+        if (autoPlay10Button)       autoPlay10Button.onClick.AddListener(() => StartAutoplayWithRounds(10));
+        if (autoPlay50Button)       autoPlay50Button.onClick.AddListener(() => StartAutoplayWithRounds(50));
+        if (autoPlay100Button)      autoPlay100Button.onClick.AddListener(() => StartAutoplayWithRounds(100));
+        if (autoPlay200Button)      autoPlay200Button.onClick.AddListener(() => StartAutoplayWithRounds(200));
+        if (autoPlay500Button)      autoPlay500Button.onClick.AddListener(() => StartAutoplayWithRounds(500));
+        if (autoPlayInfiniteButton) autoPlayInfiniteButton.onClick.AddListener(() => StartAutoplayWithRounds(-1));
 
-        if (autoPlay10ButtonPortrait)       autoPlay10ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(10); });
-        if (autoPlay50ButtonPortrait)       autoPlay50ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(50); });
-        if (autoPlay100ButtonPortrait)      autoPlay100ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(100); });
-        if (autoPlay200ButtonPortrait)      autoPlay200ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(200); });
-        if (autoPlay500ButtonPortrait)      autoPlay500ButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(500); });
-        if (autoPlayInfiniteButtonPortrait) autoPlayInfiniteButtonPortrait.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); StartAutoplayWithRounds(-1); });
+        if (autoPlay10ButtonPortrait)       autoPlay10ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(10));
+        if (autoPlay50ButtonPortrait)       autoPlay50ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(50));
+        if (autoPlay100ButtonPortrait)      autoPlay100ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(100));
+        if (autoPlay200ButtonPortrait)      autoPlay200ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(200));
+        if (autoPlay500ButtonPortrait)      autoPlay500ButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(500));
+        if (autoPlayInfiniteButtonPortrait) autoPlayInfiniteButtonPortrait.onClick.AddListener(() => StartAutoplayWithRounds(-1));
     }
 
     private void SetupSettingsPanel()
@@ -601,7 +603,7 @@ public class UIManager : MonoBehaviour
         if (gameRulesOpenButton) gameRulesOpenButton.onClick.AddListener(OpenGameRulesPanel);
         if (gameRulesOpenButtonPortrait) gameRulesOpenButtonPortrait.onClick.AddListener(OpenGameRulesPanel);
 
-        if (gameRulesBackButton) gameRulesBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayPopupClose(); CloseGameRulesPanel(); });
+        if (gameRulesBackButton) gameRulesBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); CloseGameRulesPanel(); });
     }
 
     private void SetupGuidePanel()
@@ -609,7 +611,7 @@ public class UIManager : MonoBehaviour
         if (guideOpenButton) guideOpenButton.onClick.AddListener(OpenGuidePanel);
         if (guideOpenButtonPortrait) guideOpenButtonPortrait.onClick.AddListener(OpenGuidePanel);
 
-        if (guideBackButton) guideBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayPopupClose(); CloseGuidePanel(); });
+        if (guideBackButton) guideBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); CloseGuidePanel(); });
     }
 
     #endregion
@@ -624,9 +626,17 @@ public class UIManager : MonoBehaviour
         UpdateWinDisplay(0);
     }
 
-    internal void OnSpinStarted()
+    internal void OnSpinStarted(bool fromSpinButton)
     {
-        AudioManager.Instance?.PlaySpinStart();
+        if (gameManager.gameConfig?.bonusWheel == null)
+        {
+            AudioManager.Instance?.PlaySpinStart();
+        }
+        else if (fromSpinButton && !gameManager.isInFreeSpins)
+        {
+            // Play the button cue after a manual paid spin passes the spin checks.
+            AudioManager.Instance?.PlayBlbManualSpinButton();
+        }
 
         if (gameManager.isInFreeSpins)
         {
@@ -744,7 +754,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.IsPresentingBlbBonusWheel)
         {
-            OnBlbWheelStartPressed();
+            OnBlbWheelStartPressed(fromWheelHotspot: false);
             return;
         }
 
@@ -757,7 +767,7 @@ public class UIManager : MonoBehaviour
 
         if (!gameManager.IsSpinning())
         {
-            gameManager.RequestSpin();
+            gameManager.RequestSpin(fromSpinButton: true);
         }
     }
 
@@ -859,7 +869,6 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.currentState == GameState.Idle && !gameManager.isAutoPlaying)
         {
-            AudioManager.Instance?.PlayButton();
             OpenAutoPlayPanel();
         }
     }
@@ -885,7 +894,8 @@ public class UIManager : MonoBehaviour
 
     private void CloseAutoPlayPanel()
     {
-        AudioManager.Instance?.PlayPopupClose();
+        // Round selection and the close button share this one tap cue.
+        AudioManager.Instance?.PlayButton();
 
         if (autoPlayPanelRect)
         {
@@ -1012,6 +1022,7 @@ public class UIManager : MonoBehaviour
     private void CloseSoundPanel()
     {
         if (soundPanel == null || !soundPanel.activeSelf) return;
+        AudioManager.Instance?.PlayButton();
         if (soundPanelRect != null)
         {
             AnimatePopupClose(soundPanelRect, () =>
@@ -1144,6 +1155,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenGameRulesPanel()
     {
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
         {
             CloseSettingsPanelImmediate();
@@ -1169,6 +1181,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenGuidePanel()
     {
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
         {
             CloseSettingsPanelImmediate();
@@ -1337,8 +1350,6 @@ public class UIManager : MonoBehaviour
     private void AnimatePopupClose(RectTransform popupRect, System.Action onComplete)
     {
         if (!popupRect) return;
-
-        AudioManager.Instance?.PlayPopupClose();
 
         Sequence closeSeq = DOTween.Sequence();
         closeSeq.Append(popupRect.DOScale(1.1f, 0.1f));
@@ -1567,11 +1578,15 @@ public class UIManager : MonoBehaviour
         blbWheelStartButton.interactable = interactable;
     }
 
-    private void OnBlbWheelStartPressed()
+    private void OnBlbWheelStartPressed(bool fromWheelHotspot)
     {
         if (!blbWheelReady) return;
 
         blbWheelReady = false;
+        if (fromWheelHotspot)
+            AudioManager.Instance?.PlayBlbWheelHotspotTap();
+        else
+            AudioManager.Instance?.PlayBlbManualSpinButton();
         SetBlbWheelStartInteractable(false);
         blbWheelStartButton.gameObject.SetActive(false);
     }
@@ -1656,6 +1671,7 @@ public class UIManager : MonoBehaviour
         SetBlbWheelMultiplierVisible(false);
         blbWheelStartButton.gameObject.SetActive(true);
         blbBonusWheelRoot.gameObject.SetActive(true);
+        AudioManager.Instance?.PlayBlbWheelEntrance();
 
         // The backgrounds stay in place while the wheel contents slide in.
         if (blbWheelEntranceTarget != null && blbWheelEntranceDuration > 0f)
@@ -1695,6 +1711,7 @@ public class UIManager : MonoBehaviour
             blbWheelWinObject.localScale = scalePopup ? Vector3.zero : blbWheelPopupTargetScale;
         }
         blbWheelWinPopup.gameObject.SetActive(true);
+        AudioManager.Instance?.PlayBlbWheelWinPopup();
 
         // The backdrop appears immediately, and the hold starts after the win artwork scales in.
         if (scalePopup)
@@ -1716,6 +1733,7 @@ public class UIManager : MonoBehaviour
 
         blbWheelWinPopup.gameObject.SetActive(false);
         blbBonusWheelRoot.gameObject.SetActive(false);
+        AudioManager.Instance?.StopBlbWheelMusic();
     }
 
     #endregion

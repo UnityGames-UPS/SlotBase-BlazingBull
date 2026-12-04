@@ -1214,6 +1214,135 @@ RectTransform:
   m_AnchoredPosition: {x: 272.5, y: -150}
   m_SizeDelta: {x: 545, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &55703202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 55703204}
+  - component: {fileID: 55703203}
+  m_Layer: 0
+  m_Name: ReelSpin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &55703203
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55703202}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &55703204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55703202}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1330086577}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &57238685
 GameObject:
   m_ObjectHideFlags: 0
@@ -5234,7 +5363,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &206329976
 Transform:
   m_ObjectHideFlags: 0
@@ -6606,6 +6735,7 @@ GameObject:
   - component: {fileID: 264491370}
   - component: {fileID: 264491372}
   - component: {fileID: 264491371}
+  - component: {fileID: 264491373}
   m_Layer: 5
   m_Name: Minor
   m_TagString: Untagged
@@ -6671,6 +6801,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 264491369}
   m_CullTransparentMesh: 1
+--- !u!114 &264491373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264491369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad710797c4c5a49d98a053ecb28392bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImageAnimation
+  textureArray:
+  - {fileID: 21300000, guid: d8277109cf5011d45b4b56be0797b92d, type: 3}
+  - {fileID: 21300000, guid: 56a8ca5294c667a4c85d84cb756729d2, type: 3}
+  - {fileID: 21300000, guid: 7a43ae4352d7fc14db665bd15c8881fe, type: 3}
+  - {fileID: 21300000, guid: a611de403beba8f409721732e62f54a8, type: 3}
+  - {fileID: 21300000, guid: 9cc0deceb2967aa4882d5cf1ba09e81b, type: 3}
+  - {fileID: 21300000, guid: 543aa64c3f587594dbb9d4a2304477bd, type: 3}
+  - {fileID: 21300000, guid: 1c821e5ea151a874a92aa8bd1d62ff97, type: 3}
+  - {fileID: 21300000, guid: a62935016de7bc147857c859fea4cfdd, type: 3}
+  - {fileID: 21300000, guid: c32c6a19eefa2ab499b9ce6ee17ca94a, type: 3}
+  - {fileID: 21300000, guid: 885a3cabb749db04a907301d86f0b4b1, type: 3}
+  - {fileID: 21300000, guid: 7bcec5db23cc63f4fb029d2838ec6c20, type: 3}
+  - {fileID: 21300000, guid: 5283f0c0a21118a40b80384b9918b48d, type: 3}
+  - {fileID: 21300000, guid: 3c526df26d61fee4dae7ea01054b51a3, type: 3}
+  - {fileID: 21300000, guid: 5c276974f1f0ade4880447acc3468b59, type: 3}
+  - {fileID: 21300000, guid: 778872fbab6ffdd47b17c89e4812845d, type: 3}
+  - {fileID: 21300000, guid: 8f2662a9a717bf2449d3c5f6d721896d, type: 3}
+  - {fileID: 21300000, guid: 53c42a7b20e756249b5f3508a27480ca, type: 3}
+  - {fileID: 21300000, guid: 4e6bc980a80308746bebe96ae1a4d6d1, type: 3}
+  - {fileID: 21300000, guid: 2b62b2864692f104d9c5ec946e7faf96, type: 3}
+  - {fileID: 21300000, guid: c6583a583a7f9434baa2d84de19dea6f, type: 3}
+  - {fileID: 21300000, guid: 54d00c61410c6dc49ae3bb6fcf23c8fe, type: 3}
+  - {fileID: 21300000, guid: dcecdfeb1928d2b408af0af9e83791d9, type: 3}
+  - {fileID: 21300000, guid: e4182e670f3fd8a45a4c6f0f6d5ebeae, type: 3}
+  - {fileID: 21300000, guid: 31f25b755a9f12e4bb5ebf7fed2ff5a5, type: 3}
+  - {fileID: 21300000, guid: 16a0e480e3dd6ef488d6a2136b902d82, type: 3}
+  rendererDelegate: {fileID: 264491371}
+  useSharedMaterial: 1
+  doLoopAnimation: 1
+  StartOnAwake: 0
+  StartonEnable: 1
+  currentAnimationState: 0
+  AnimationSpeed: 25
+  delayBetweenLoop: 0
 --- !u!1 &267079214
 GameObject:
   m_ObjectHideFlags: 0
@@ -15499,6 +15675,7 @@ GameObject:
   - component: {fileID: 562365971}
   - component: {fileID: 562365973}
   - component: {fileID: 562365972}
+  - component: {fileID: 562365974}
   m_Layer: 5
   m_Name: Mini
   m_TagString: Untagged
@@ -15564,6 +15741,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562365970}
   m_CullTransparentMesh: 1
+--- !u!114 &562365974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562365970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad710797c4c5a49d98a053ecb28392bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImageAnimation
+  textureArray:
+  - {fileID: 21300000, guid: 6870efbc104e7a54997a519a0fe7a32b, type: 3}
+  - {fileID: 21300000, guid: 40c5f972c74fb9f4c9ed36e72b2ea40d, type: 3}
+  - {fileID: 21300000, guid: 57166e8f826634d4da086e99a0c601b5, type: 3}
+  - {fileID: 21300000, guid: 17bda4c9cf7067943892d688bf01a19f, type: 3}
+  - {fileID: 21300000, guid: eb0851553c8d83540b7b5a5977327eb7, type: 3}
+  - {fileID: 21300000, guid: a6232fb8cc640c74c8f1c8f40eff7577, type: 3}
+  - {fileID: 21300000, guid: 3205e4fb66e21f1418cd7618fef22061, type: 3}
+  - {fileID: 21300000, guid: 6be2b0eb993892343b15858fd710d986, type: 3}
+  - {fileID: 21300000, guid: 257a5589e56be0044b3561f98afbd041, type: 3}
+  - {fileID: 21300000, guid: d97325f0c6279764fb1a2aec6b8be16c, type: 3}
+  - {fileID: 21300000, guid: ade67256a31bc0445a8ab6efec2f57ff, type: 3}
+  - {fileID: 21300000, guid: 174104f0b0ccbd74885a72924b251636, type: 3}
+  - {fileID: 21300000, guid: d02d9ad16eaf3f943a1c03ec10c09d1f, type: 3}
+  - {fileID: 21300000, guid: 245e46882a9ca0745962d45b6ae27493, type: 3}
+  - {fileID: 21300000, guid: 6bbcfddb37aece1419da705d39d0f667, type: 3}
+  - {fileID: 21300000, guid: fa1ab63b8177edb46acd9b9130619b99, type: 3}
+  - {fileID: 21300000, guid: 26a215327fad3784eb7d141afcaf94ba, type: 3}
+  - {fileID: 21300000, guid: 6b042b71457393b47990c508561b9ee6, type: 3}
+  - {fileID: 21300000, guid: f7bd45e7b8b129b46b7e0b30376e2952, type: 3}
+  - {fileID: 21300000, guid: 60c4e916e7b85474197cbfbe660b4ef6, type: 3}
+  - {fileID: 21300000, guid: ff2b9e552f24d0541ba1e8a111dc49e4, type: 3}
+  - {fileID: 21300000, guid: e0f7e15d42607454dbddb9f61adefc74, type: 3}
+  - {fileID: 21300000, guid: a97c9b788917cea4ebb386497d98490d, type: 3}
+  - {fileID: 21300000, guid: bc83453fdfe522a4eb3c2c7251c18bde, type: 3}
+  - {fileID: 21300000, guid: dc65d597323649342bcda3636cba91af, type: 3}
+  rendererDelegate: {fileID: 562365972}
+  useSharedMaterial: 1
+  doLoopAnimation: 1
+  StartOnAwake: 0
+  StartonEnable: 1
+  currentAnimationState: 0
+  AnimationSpeed: 25
+  delayBetweenLoop: 0
 --- !u!1 &563574605
 GameObject:
   m_ObjectHideFlags: 0
@@ -21030,6 +21253,7 @@ GameObject:
   - component: {fileID: 713477323}
   - component: {fileID: 713477325}
   - component: {fileID: 713477324}
+  - component: {fileID: 713477326}
   m_Layer: 5
   m_Name: Major
   m_TagString: Untagged
@@ -21095,6 +21319,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 713477322}
   m_CullTransparentMesh: 1
+--- !u!114 &713477326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713477322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad710797c4c5a49d98a053ecb28392bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImageAnimation
+  textureArray:
+  - {fileID: 21300000, guid: 4cb855d8dfa1e2f4f8232b8dadba16dd, type: 3}
+  - {fileID: 21300000, guid: d40191b027c7bba4eae441b598dc983f, type: 3}
+  - {fileID: 21300000, guid: 873cde98ac6e0bf49a8d2b70f06bf87c, type: 3}
+  - {fileID: 21300000, guid: c36ee87dda245e24c92f16bc09b3bf1d, type: 3}
+  - {fileID: 21300000, guid: afbae6b512d6e6f4fb2bdcdeb7d8e168, type: 3}
+  - {fileID: 21300000, guid: 164a745ab6b6a3c41943acdf9697170b, type: 3}
+  - {fileID: 21300000, guid: db469ebf6bb7d7d4d8e12229728a4814, type: 3}
+  - {fileID: 21300000, guid: 1d6a6f1aa7bebd340a79c7e01ad7217f, type: 3}
+  - {fileID: 21300000, guid: bb671eca7a30ba244b9794ef20f8f898, type: 3}
+  - {fileID: 21300000, guid: ae677ad8459ee104fb8f0df9a42b0f96, type: 3}
+  - {fileID: 21300000, guid: 8f9d6e8d300b21548af74dd43fab7f67, type: 3}
+  - {fileID: 21300000, guid: 6bd13d78005f35045923290f7a0db119, type: 3}
+  - {fileID: 21300000, guid: 83210b4b1c968824e8e2b645d17c2b68, type: 3}
+  - {fileID: 21300000, guid: f7ddc080f4f7bf244a76812d1d5899d9, type: 3}
+  - {fileID: 21300000, guid: f9963d3c14721c14aad0fc703a10b4aa, type: 3}
+  - {fileID: 21300000, guid: 4d16fbdb71ded544386a77e93f8be8de, type: 3}
+  - {fileID: 21300000, guid: 8b8753fbf5a9a5940884fc08e4fbc9c2, type: 3}
+  - {fileID: 21300000, guid: 3081b37a7ba3155458bb6458f6312fbd, type: 3}
+  - {fileID: 21300000, guid: 48b055f4e38d966448d571793bc5ddf4, type: 3}
+  - {fileID: 21300000, guid: 46f39eb78451f6e4d988b4d4ddfb6f71, type: 3}
+  - {fileID: 21300000, guid: 23e7c34b7487d324e8ab31719bd5662a, type: 3}
+  - {fileID: 21300000, guid: da53d8364c8742643aa017b850df3d4c, type: 3}
+  - {fileID: 21300000, guid: c669948d414b780459403d931974cb07, type: 3}
+  - {fileID: 21300000, guid: b0b5ff1f5bc8bb24685419695919aa4b, type: 3}
+  - {fileID: 21300000, guid: d221c925737677748a5152f8c8765ab1, type: 3}
+  rendererDelegate: {fileID: 713477324}
+  useSharedMaterial: 1
+  doLoopAnimation: 1
+  StartOnAwake: 0
+  StartonEnable: 1
+  currentAnimationState: 0
+  AnimationSpeed: 25
+  delayBetweenLoop: 0
 --- !u!1 &723936145
 GameObject:
   m_ObjectHideFlags: 0
@@ -35286,7 +35556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: ae38fe6c3baa476f8d3740d252823dbd
+  testToken: 906bfa6c19d24891afd9bac9aea7b8be
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -35297,10 +35567,10 @@ MonoBehaviour:
   - {fileID: 966170359}
   - {fileID: 953288079}
   - {fileID: 895458473}
-  - {fileID: 1794424203}
-  - {fileID: 1689736047}
-  - {fileID: 1390618900}
-  - {fileID: 18037864}
+  - {fileID: 1008192907}
+  - {fileID: 155836222}
+  - {fileID: 420934411}
+  - {fileID: 1832854274}
   enablePingDebug: 0
 --- !u!4 &1236468291
 Transform:
@@ -36999,20 +37269,31 @@ MonoBehaviour:
   uiSource: {fileID: 72827552}
   wheelSegmentSource: {fileID: 723936146}
   reserveSource: {fileID: 126421844}
-  clipGameMainBg: {fileID: 8300000, guid: 25ddf52ed6b6d4ae4aea89c0a56e2203, type: 3}
-  clipBetPlusMinus: {fileID: 8300000, guid: 2f2b2ed50e5fe4c05bde643bb826e4c2, type: 3}
-  clipMaxBetReached: {fileID: 8300000, guid: b556940f8a085479cbf7662d579f648c, type: 3}
+  reelSpinSource: {fileID: 55703203}
+  clipGameMainBg: {fileID: 8300000, guid: dd5b1dfefe47d0c4597cc776b0aad4ed, type: 3}
+  clipBetPlusMinus: {fileID: 8300000, guid: 5edfa8e7f4a38e44195d32858b6f6c24, type: 3}
+  clipMaxBetReached: {fileID: 8300000, guid: 42a5a6dee4ba02746a96e23073c6c764, type: 3}
   clip3UspinWinLineLoop: {fileID: 8300000, guid: a873c67d75600477baf32901e789e032, type: 3}
   clipWinObjectBg: {fileID: 8300000, guid: 0ce78e686230d4365926b8a4e24e9b30, type: 3}
   clipPrimaryActionButton: {fileID: 8300000, guid: cdc28904abf8f482a86f75b5b1087cd1, type: 3}
-  clipGeneralButtonClick: {fileID: 8300000, guid: 50ff95a09cccb499d80af8f5e75f73c2, type: 3}
+  clipGeneralButtonClick: {fileID: 8300000, guid: 5edfa8e7f4a38e44195d32858b6f6c24, type: 3}
   clipPopupOpenClose: {fileID: 8300000, guid: c2ed94ff9b16b4493b05db8e783049c7, type: 3}
-  clipAutoplayPanelOpen: {fileID: 8300000, guid: b5fa0e1081b524a02aa50b9b2088ef61, type: 3}
+  clipAutoplayPanelOpen: {fileID: 8300000, guid: 58950f96ac85f5e46a18587db7daa5db, type: 3}
   clipFeatureOpenLoop: {fileID: 8300000, guid: 9cdc1ff86a873487d97ad4eec7849cc7, type: 3}
   clipFreeSpinBg: {fileID: 8300000, guid: c97b9f215da27434bb5ba3343288f3ef, type: 3}
   clipWheelSegmentTick: {fileID: 8300000, guid: 839489cb9eafa495989ee5a0b651a1f3, type: 3}
-  clipWinLinePhase1Start: {fileID: 8300000, guid: c494e35d645f344e1a65ed0687a532cf, type: 3}
-  clipReelStop: {fileID: 8300000, guid: 16f2d8d30f748472c96c56f3a63797e0, type: 3}
+  clipWinLinePhase1Start: {fileID: 8300000, guid: bb44807562de45f42b427f768f448f4a, type: 3}
+  clipReelStop: {fileID: 8300000, guid: c91225d6e5b1f3d4e91932509614359d, type: 3}
+  clipBlbManualSpinButton: {fileID: 8300000, guid: f546f1fd750ab5244877df855864d1b2, type: 3}
+  clipBlbReelSpinning: {fileID: 8300000, guid: ed8212b24b76f1e4fa4d4d1e98d8e2d1, type: 3}
+  clipBlbBullReelStop: {fileID: 8300000, guid: 90a8fe53d59cac14db340befed0f4773, type: 3}
+  clipBlbBullWin: {fileID: 8300000, guid: 4ea82d38b482e0547b8fcdbf7e4503c4, type: 3}
+  clipBlbWheelEntrance: {fileID: 8300000, guid: a995060ef9cb18040811629f9355b4eb, type: 3}
+  clipBlbWheelMusic: {fileID: 8300000, guid: 47dc8431db4201f4a917cb88b6a8c9a1, type: 3}
+  clipBlbWheelHotspotTap: {fileID: 8300000, guid: 1d39cb31d3edc884ab1fcc8cae733633, type: 3}
+  clipBlbWheelRolling: {fileID: 8300000, guid: 1e7257e8b1abbbd4c8683564f4c8d412, type: 3}
+  clipBlbWheelStop: {fileID: 8300000, guid: f7d77f0ce5d42154288aa247978376fb, type: 3}
+  clipBlbWheelWinPopup: {fileID: 8300000, guid: 1fe3a45fb898f6f41a37f270fa9152f1, type: 3}
 --- !u!4 &1330086577
 Transform:
   m_ObjectHideFlags: 0
@@ -37030,6 +37311,7 @@ Transform:
   - {fileID: 72827553}
   - {fileID: 126421845}
   - {fileID: 723936147}
+  - {fileID: 55703204}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1331973492
@@ -51750,6 +52032,7 @@ GameObject:
   - component: {fileID: 1856518041}
   - component: {fileID: 1856518043}
   - component: {fileID: 1856518042}
+  - component: {fileID: 1856518044}
   m_Layer: 5
   m_Name: Grand (1)
   m_TagString: Untagged
@@ -51815,6 +52098,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1856518040}
   m_CullTransparentMesh: 1
+--- !u!114 &1856518044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856518040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad710797c4c5a49d98a053ecb28392bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImageAnimation
+  textureArray:
+  - {fileID: 21300000, guid: 286747da5ec6c694ca943d6392d18a18, type: 3}
+  - {fileID: 21300000, guid: 943890983fb804f449e865544a82e4bc, type: 3}
+  - {fileID: 21300000, guid: 352d6ba9535692047886a964cd55f026, type: 3}
+  - {fileID: 21300000, guid: acc8923c1df928349ab992bd3bf70568, type: 3}
+  - {fileID: 21300000, guid: 587128151145f2445ab3add4dde35d24, type: 3}
+  - {fileID: 21300000, guid: 049d1dc6dabe0fb48b39de9de5a77052, type: 3}
+  - {fileID: 21300000, guid: d274ba70569b2334b82d73c69c0ac273, type: 3}
+  - {fileID: 21300000, guid: 2a5855d83a0e72c4386013b34b6f1e86, type: 3}
+  - {fileID: 21300000, guid: acd0ee49c9ec7f145aa4dc89d68af12b, type: 3}
+  - {fileID: 21300000, guid: 780fbdab1458c264e91c8d34ed8fc22e, type: 3}
+  - {fileID: 21300000, guid: 139a037c277245242b83ad030d64fa5b, type: 3}
+  - {fileID: 21300000, guid: 616ab25b04991994b866a411e3ff38d7, type: 3}
+  - {fileID: 21300000, guid: 43ee75249f8c5f84397ab27ab8fb9398, type: 3}
+  - {fileID: 21300000, guid: c887aef95b8542e44afb0e6a41a1b292, type: 3}
+  - {fileID: 21300000, guid: 19819132cfa3e3b40aca162dc1680ae9, type: 3}
+  - {fileID: 21300000, guid: 9192712e6ec6ac240b927e229bbe4e2c, type: 3}
+  - {fileID: 21300000, guid: 0c6b6f7c42b53d94bafd03277081d703, type: 3}
+  - {fileID: 21300000, guid: 2ec451d157b4c7d43bf367a69cee919f, type: 3}
+  - {fileID: 21300000, guid: b75bad5cd83917c49ab91d095eb0a1ad, type: 3}
+  - {fileID: 21300000, guid: 0e1fc1b97ec59444eb6447916513ac88, type: 3}
+  - {fileID: 21300000, guid: 65b238eef6bafd944b47475c280c6151, type: 3}
+  - {fileID: 21300000, guid: f62fc16e01b3bfd42afebbb39f52f271, type: 3}
+  - {fileID: 21300000, guid: 18746c3baa8d41941a8933b2084118c2, type: 3}
+  - {fileID: 21300000, guid: 55abae6939461a94fa4fde78ab156d74, type: 3}
+  - {fileID: 21300000, guid: d040931da9806bd4e90ef1d109bfbe3e, type: 3}
+  rendererDelegate: {fileID: 1856518042}
+  useSharedMaterial: 1
+  doLoopAnimation: 1
+  StartOnAwake: 0
+  StartonEnable: 1
+  currentAnimationState: 0
+  AnimationSpeed: 25
+  delayBetweenLoop: 0
 --- !u!1 &1857676667
 GameObject:
   m_ObjectHideFlags: 0
@@ -56451,9 +56780,10 @@ MonoBehaviour:
   textRadius: 302
   faceOutward: 1
   blbWedgeLabelSprites: {fileID: 11400000, guid: ff106e484ef897d47912e4115e22f66e, type: 2}
-  spinDuration: 5
+  spinDuration: 6.56
   extraSpins: 4
   spinEase: 9
+  useBlbGameplaySounds: 1
   alignmentOffset: 0
 --- !u!114 &2009036657
 MonoBehaviour:
@@ -56710,6 +57040,7 @@ MonoBehaviour:
   spinDuration: 5
   extraSpins: 4
   spinEase: 9
+  useBlbGameplaySounds: 0
   alignmentOffset: 0
 --- !u!1 &2013155556
 GameObject:

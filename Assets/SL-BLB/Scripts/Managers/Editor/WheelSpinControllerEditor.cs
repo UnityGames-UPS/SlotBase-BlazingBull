@@ -12,6 +12,7 @@ public class WheelSpinControllerEditor : Editor
     SerializedProperty spinDuration;
     SerializedProperty extraSpins;
     SerializedProperty spinEase;
+    SerializedProperty useBlbGameplaySounds;
     SerializedProperty alignmentOffset;
     SerializedProperty textRadius;
     SerializedProperty faceOutward;
@@ -26,6 +27,7 @@ public class WheelSpinControllerEditor : Editor
         spinDuration = serializedObject.FindProperty("spinDuration");
         extraSpins = serializedObject.FindProperty("extraSpins");
         spinEase = serializedObject.FindProperty("spinEase");
+        useBlbGameplaySounds = serializedObject.FindProperty("useBlbGameplaySounds");
         alignmentOffset = serializedObject.FindProperty("alignmentOffset");
         textRadius = serializedObject.FindProperty("textRadius");
         faceOutward = serializedObject.FindProperty("faceOutward");
@@ -45,6 +47,7 @@ public class WheelSpinControllerEditor : Editor
         EditorGUILayout.PropertyField(spinDuration);
         EditorGUILayout.PropertyField(extraSpins);
         EditorGUILayout.PropertyField(spinEase);
+        EditorGUILayout.PropertyField(useBlbGameplaySounds);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Angle Settings", EditorStyles.boldLabel);

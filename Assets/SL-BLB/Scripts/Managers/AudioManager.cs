@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -33,6 +34,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource uiSource;
     [SerializeField] private AudioSource wheelSegmentSource;
     [SerializeField] private AudioSource reserveSource;
+    [SerializeField] private AudioSource reelSpinSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip clipGameMainBg;
@@ -49,6 +51,22 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipWheelSegmentTick;
     [SerializeField] private AudioClip clipWinLinePhase1Start;
     [SerializeField] private AudioClip clipReelStop;
+
+    [Header("BLB Universal Sounds")]
+    [Tooltip("Plays when the bottom Spin button starts a paid spin or the bonus wheel.")]
+    [SerializeField] private AudioClip clipBlbManualSpinButton;
+
+    [Header("BLB Gameplay Sounds")]
+    [SerializeField] private AudioClip clipBlbReelSpinning;
+    [SerializeField] private AudioClip clipBlbBullReelStop;
+    [SerializeField] private AudioClip clipBlbBullWin;
+    [SerializeField] private AudioClip clipBlbWheelEntrance;
+    [Tooltip("Loops after the wheel entrance sound and plays through the win popup fade.")]
+    [SerializeField] private AudioClip clipBlbWheelMusic;
+    [SerializeField] private AudioClip clipBlbWheelHotspotTap;
+    [SerializeField] private AudioClip clipBlbWheelRolling;
+    [SerializeField] private AudioClip clipBlbWheelStop;
+    [SerializeField] private AudioClip clipBlbWheelWinPopup;
 
     private bool _musicEnabled = true;
     private bool _sfxEnabled   = true;
@@ -104,6 +122,7 @@ public class AudioManager : MonoBehaviour
         if (uiSource           != null) uiSource.volume           = v;
         if (wheelSegmentSource != null) wheelSegmentSource.volume = v;
         if (reserveSource      != null) reserveSource.volume      = v;
+        if (reelSpinSource     != null) reelSpinSource.volume     = v;
     }
 
     /// <summary>
@@ -223,6 +242,11 @@ public class AudioManager : MonoBehaviour
     internal void PlayAutoplayStop() => PlayPrimaryActionButton();
     internal void PlayWheelStart()   => PlayPrimaryActionButton();
 
+    internal void PlayBlbManualSpinButton()
+    {
+        PlayUISound(clipBlbManualSpinButton);
+    }
+
     // 7. General Button Click
     internal void PlayButton()
     {
@@ -284,21 +308,104 @@ public class AudioManager : MonoBehaviour
     }
 
     // 13. Win Line Phase 1 Start
-    internal void PlayWinLinePhase1Start()
+    internal void PlayWinLinePhase1Start(bool hasBlbBull = false)
     {
-        PlayUISound(clipWinLinePhase1Start);
+        PlayUISound(hasBlbBull ? clipBlbBullWin : clipWinLinePhase1Start);
+    }
+
+    internal void PlayBlbReelSpinning()
+    {
+        if (!_sfxEnabled || reelSpinSource == null || clipBlbReelSpinning == null) return;
+
+        reelSpinSource.clip = clipBlbReelSpinning;
+        reelSpinSource.loop = true;
+        reelSpinSource.Play();
+    }
+
+    internal void StopBlbReelSpinning()
+    {
+        if (reelSpinSource == null || reelSpinSource.clip == null) return;
+
+        StopSource(reelSpinSource);
+        reelSpinSource.clip = null;
     }
 
     // 14. Slot Reel Column Stop Sound
-    internal void PlayReelStop()
+    internal void PlayReelStop(bool hasBlbBull = false)
     {
-        if (!_sfxEnabled || clipReelStop == null) return;
+        AudioClip clip = hasBlbBull ? clipBlbBullReelStop : clipReelStop;
+        if (!_sfxEnabled || clip == null) return;
 
         if (wheelSegmentSource != null)
-            wheelSegmentSource.PlayOneShot(clipReelStop);
+            wheelSegmentSource.PlayOneShot(clip);
         else
-            PlayUISound(clipReelStop);
+            PlayUISound(clip);
     }
+
+    #region BLB Bonus Wheel Sounds
+
+    private Coroutine blbWheelMusicStart;
+
+    internal void PlayBlbWheelEntrance()
+    {
+        PlayUISound(clipBlbWheelEntrance);
+        if (bgMusicSource == null || clipBlbWheelMusic == null) return;
+
+        CancelBlbWheelMusicStart();
+        blbWheelMusicStart = StartCoroutine(PlayBlbWheelMusicAfterEntrance());
+    }
+
+    private IEnumerator PlayBlbWheelMusicAfterEntrance()
+    {
+        // Let the entrance cue finish without delaying the wheel controls.
+        float entranceSeconds = clipBlbWheelEntrance != null ? clipBlbWheelEntrance.length : 0f;
+        yield return new WaitForSecondsRealtime(entranceSeconds);
+
+        blbWheelMusicStart = null;
+        PlayLoop(bgMusicSource, clipBlbWheelMusic);
+    }
+
+    internal void StopBlbWheelMusic()
+    {
+        CancelBlbWheelMusicStart();
+        if (bgMusicSource == null || clipBlbWheelMusic == null || bgMusicSource.clip != clipBlbWheelMusic) return;
+
+        StopBgMusic();
+        PlayBgMusic();
+    }
+
+    private void CancelBlbWheelMusicStart()
+    {
+        if (blbWheelMusicStart == null) return;
+
+        StopCoroutine(blbWheelMusicStart);
+        blbWheelMusicStart = null;
+    }
+
+    internal void PlayBlbWheelHotspotTap() => PlayUISound(clipBlbWheelHotspotTap);
+    internal void PlayBlbWheelStop() => PlayUISound(clipBlbWheelStop);
+    internal void PlayBlbWheelWinPopup() => PlayUISound(clipBlbWheelWinPopup);
+
+    internal void PlayBlbWheelRolling()
+    {
+        if (!_sfxEnabled || wheelSegmentSource == null || clipBlbWheelRolling == null) return;
+
+        // BLB uses this source for a continuous roll during the wheel spin.
+        wheelSegmentSource.clip = clipBlbWheelRolling;
+        wheelSegmentSource.loop = false;
+        wheelSegmentSource.Play();
+    }
+
+    internal void StopBlbWheelRolling()
+    {
+        if (wheelSegmentSource == null || clipBlbWheelRolling == null ||
+            wheelSegmentSource.clip != clipBlbWheelRolling) return;
+
+        StopSource(wheelSegmentSource);
+        wheelSegmentSource.clip = null;
+    }
+
+    #endregion
 
     private bool isForceMuted = false;
 

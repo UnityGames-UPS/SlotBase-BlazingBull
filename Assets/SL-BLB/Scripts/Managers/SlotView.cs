@@ -520,6 +520,9 @@ public class SlotView : MonoBehaviour
             reelCycleCount[i] = 0;
         }
 
+        if (UsesBlbSymbols && reelCycleCount.Count > 0)
+            AudioManager.Instance?.PlayBlbReelSpinning();
+
         for (int col = 0; col < reelCycleCount.Count; col++)
         {
             StartReelCycleWithDelay(col, col * reelStartStagger);
@@ -638,7 +641,11 @@ public class SlotView : MonoBehaviour
             for (int col = 0; col < reelCycleCount.Count; col++)
             {
                 SetReelSymbols(col, resultMatrix[col], false);
-                if (UsesBlbSymbols) PlayStopAnimationsForColumn(col);
+                if (UsesBlbSymbols)
+                {
+                    PlayBlbReelStopCue(resultMatrix[col]);
+                    PlayStopAnimationsForColumn(col);
+                }
             }
             onComplete?.Invoke();
             return;
@@ -720,21 +727,22 @@ public class SlotView : MonoBehaviour
             0
         );
 
-        // ── Play reel-stop sound immediately when symbols lock in ──────────
-        AudioManager.Instance?.PlayReelStop();
-
-        // Detect wild symbols in this column for hit sounds
-        if (currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count)
+        if (UsesBlbSymbols)
         {
-            bool hasWild = false;
-            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : 10;
-            foreach (int sym in currentDisplayMatrix[columnIndex])
-            {
-                if (sym == wildId) hasWild = true;
-            }
-            if (hasWild) AudioManager.Instance?.PlayReelStop();
+            // Play the cue as the final symbols lock in, before the reel bounces.
+            PlayBlbReelStopCue(targetSymbols);
         }
-        // ──────────────────────────────────────────────────────────────────
+        else
+        {
+            // CNY plays a stop cue as symbols lock in and an extra hit for a wild.
+            AudioManager.Instance?.PlayReelStop();
+            int wildId = gameManager?.gameConfig?.wildSymbolId ?? 10;
+            if (currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count &&
+                currentDisplayMatrix[columnIndex].Contains(wildId))
+            {
+                AudioManager.Instance?.PlayReelStop();
+            }
+        }
 
         if (isQuickStop)
         {
@@ -777,6 +785,17 @@ public class SlotView : MonoBehaviour
         onSettled();
     }
 
+    private void PlayBlbReelStopCue(List<int> landedSymbols)
+    {
+        // The first reel to lock in ends the spin loop before its stop cue.
+        var audio = AudioManager.Instance;
+        if (audio == null) return;
+
+        audio.StopBlbReelSpinning();
+        int bullId = gameManager.gameConfig.bonusWheel.symbolId;
+        audio.PlayReelStop(landedSymbols.Contains(bullId));
+    }
+
     #endregion
 
     #region Quick Spin
@@ -796,6 +815,7 @@ public class SlotView : MonoBehaviour
                         middlePosition,
                         0
                     );
+                    if (UsesBlbSymbols) PlayBlbReelStopCue(resultMatrix[col]);
                     PlayStopAnimationsForColumn(col);
                 }
             }
@@ -818,9 +838,11 @@ public class SlotView : MonoBehaviour
         var bonusWheel = gameManager?.gameConfig?.bonusWheel;
         if (bonusWheel != null)
         {
-            for (int row = 0; row < currentDisplayMatrix[col].Count; row++)
+            var landedSymbols = currentDisplayMatrix[col];
+
+            for (int row = 0; row < landedSymbols.Count; row++)
             {
-                if (currentDisplayMatrix[col][row] != bonusWheel.symbolId) continue;
+                if (landedSymbols[row] != bonusWheel.symbolId) continue;
 
                 var graphic = GetBlbBullGraphic(col, row);
                 Image symbolImage = reelImagesList[col].images[FirstVisibleImageIndex + row];
@@ -1111,7 +1133,9 @@ public class SlotView : MonoBehaviour
             ShowPhase1TotalWin(totalWinAmount);
         }
 
-        AudioManager.Instance?.PlayWinLinePhase1Start();
+        // The Bull cue takes priority when any winning cell is a Bull or the wheel triggered.
+        bool playBullCue = useBlbSymbols && (bonusWheel != null || HasBlbBullWin(allWinPositions));
+        AudioManager.Instance?.PlayWinLinePhase1Start(playBullCue);
 
         // Bonus winners keep looping behind the wheel after the first pass signals completion.
         bool hasWinAnimation = true;
@@ -1149,18 +1173,15 @@ public class SlotView : MonoBehaviour
     }
 
     /// <summary>
-    /// Replaces the background animations with individual paylines after the wheel popup fades.
-    /// A completion callback requests one pass for Autoplay. Manual play keeps cycling the lines.
+    /// Clears the background win animations after the wheel popup fades.
+    /// Manual spins also replay the paid and wheel-triggering paylines.
     /// </summary>
-    internal void ReplayBlbBonusWheelWinLines(SpinResult result, System.Action onComplete = null)
+    internal void FinishBlbBonusWheelWinLines(SpinResult result, bool replayIndividualLines)
     {
-        if (!UsesBlbSymbols || result?.blbBonusWheel == null)
-        {
-            onComplete?.Invoke();
-            return;
-        }
+        if (!UsesBlbSymbols || result?.blbBonusWheel == null) return;
 
         KillWinTweens();
+        if (!replayIndividualLines) return;
 
         // Preserve the server's order within the paid lines and then within the wheel lines.
         var replayLines = result.winLines != null ? new List<WinLine>(result.winLines) : new List<WinLine>();
@@ -1185,19 +1206,15 @@ public class SlotView : MonoBehaviour
             }
         }
 
-        if (replayLines.Count == 0)
-        {
-            onComplete?.Invoke();
-            return;
-        }
+        if (replayLines.Count == 0) return;
 
-        winAnimationCoroutine = StartCoroutine(ReplayWinLines(replayLines, useBlbSymbols: true, onComplete: onComplete));
+        winAnimationCoroutine = StartCoroutine(ReplayWinLines(replayLines, useBlbSymbols: true));
     }
 
     // Phase 2 is shared by the regular replay and the replay after a BLB wheel award.
-    private IEnumerator ReplayWinLines(List<WinLine> winLines, bool useBlbSymbols, System.Action onComplete = null)
+    private IEnumerator ReplayWinLines(List<WinLine> winLines, bool useBlbSymbols)
     {
-        do
+        while (true)
         {
             foreach (var winLine in winLines)
             {
@@ -1218,11 +1235,7 @@ public class SlotView : MonoBehaviour
                 // Animate win line symbols and wait for their ImageAnimation loops to complete
                 yield return AnimateWinPositions(winLine.positions, showInForeground: showInForeground);
             }
-        } while (onComplete == null);
-
-        KillWinTweens(false);
-        winAnimationCoroutine = null;
-        onComplete();
+        }
     }
 
     private bool ShowBlbWinLine(int lineId)
@@ -1279,6 +1292,23 @@ public class SlotView : MonoBehaviour
             graphic.localScale = localScale;
             graphic.localRotation = localRotation;
         });
+    }
+
+    private bool HasBlbBullWin(IEnumerable<int> positions)
+    {
+        if (currentDisplayMatrix == null) return false;
+
+        int bullId = gameManager.gameConfig.bonusWheel.symbolId;
+        foreach (int position in positions)
+        {
+            if (!TryGetWinCell(position, out int col, out int row) || col >= currentDisplayMatrix.Count)
+                continue;
+
+            var landedSymbols = currentDisplayMatrix[col];
+            if (row < landedSymbols.Count && landedSymbols[row] == bullId) return true;
+        }
+
+        return false;
     }
 
     private bool TryGetWinCell(int position, out int col, out int row)
@@ -1930,6 +1960,11 @@ public class SlotView : MonoBehaviour
     }
 
     #region Cleanup
+
+    private void OnDisable()
+    {
+        if (UsesBlbSymbols) AudioManager.Instance?.StopBlbReelSpinning();
+    }
 
     private void OnDestroy()
     {

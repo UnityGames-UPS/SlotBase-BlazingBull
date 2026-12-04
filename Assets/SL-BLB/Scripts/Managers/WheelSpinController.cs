@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -61,11 +60,14 @@ public class WheelSpinController : MonoBehaviour
     [SerializeField] private float spinDuration = 5f;
     [SerializeField] private int extraSpins = 4;
     [SerializeField] private Ease spinEase = Ease.OutCubic;
+    [Tooltip("Play the BLB rolling and landing cues for this wheel.")]
+    [SerializeField] private bool useBlbGameplaySounds;
     [Tooltip("Fine-tune the landing position. Positive shifts clockwise.")]
     [SerializeField] private float alignmentOffset = 0f;
 
     private float segmentAngle;
     private bool isSpinning;
+    private Tween spinTween;
     private int currentTargetIndex = -1;
 
     internal bool IsSpinning => isSpinning;
@@ -253,14 +255,9 @@ public class WheelSpinController : MonoBehaviour
     internal void SpinToIndex(int targetIndex, Action onComplete = null)
     {
         if (isSpinning) return;
-        StartCoroutine(SpinRoutine(targetIndex, onComplete));
-    }
-
-    private IEnumerator SpinRoutine(int targetIndex, Action onComplete)
-    {
         isSpinning = true;
         currentTargetIndex = targetIndex;
-        AudioManager.Instance?.PlayWheelStart();
+        if (!useBlbGameplaySounds) AudioManager.Instance?.PlayWheelStart();
 
         // 1. Calculate the angle for the target segment relative to the wheel's local zero
         float targetSegmentAngle = (targetIndex * segmentAngle) + alignmentOffset;
@@ -291,34 +288,60 @@ public class WheelSpinController : MonoBehaviour
 
         Debug.Log($"[WheelSpin] Target Index: {targetIndex}, Arrow Angle: {arrowAngle:F1}, Target Local Z: {finalTargetLocalRotation:F1}, Total Rotation: {totalRotation:F1}");
 
-        float lastAngle = wheelRect.localEulerAngles.z;
-        float accumulatedAngleChange = 0f;
-        float anglePerSegment = (segments != null && segments.Count > 0) ? (360f / segments.Count) : 20f;
-
-        wheelRect.DORotate(
+        spinTween = wheelRect.DORotate(
             new Vector3(0, 0, totalRotation),
             spinDuration,
             RotateMode.FastBeyond360
-        ).SetEase(spinEase).OnUpdate(() =>
+        ).SetEase(spinEase);
+
+        if (useBlbGameplaySounds)
         {
-            float currentAngle = wheelRect.localEulerAngles.z;
-            float delta = Mathf.DeltaAngle(lastAngle, currentAngle);
-            accumulatedAngleChange += Mathf.Abs(delta);
-            if (accumulatedAngleChange >= anglePerSegment)
+            AudioManager.Instance?.PlayBlbWheelRolling();
+        }
+        else
+        {
+            // CNY ticks as each segment passes the pointer.
+            float lastAngle = wheelRect.localEulerAngles.z;
+            float accumulatedAngleChange = 0f;
+            float anglePerSegment = segments != null && segments.Count > 0 ? 360f / segments.Count : 20f;
+            spinTween.OnUpdate(() =>
             {
-                accumulatedAngleChange %= anglePerSegment;
-                AudioManager.Instance?.PlayWheelSegmentTick();
+                float currentAngle = wheelRect.localEulerAngles.z;
+                accumulatedAngleChange += Mathf.Abs(Mathf.DeltaAngle(lastAngle, currentAngle));
+                if (accumulatedAngleChange >= anglePerSegment)
+                {
+                    accumulatedAngleChange %= anglePerSegment;
+                    AudioManager.Instance?.PlayWheelSegmentTick();
+                }
+                lastAngle = currentAngle;
+            });
+        }
+
+        spinTween.OnComplete(() =>
+        {
+            // Snap to the awarded slice before playing the landing cue and revealing the prize.
+            wheelRect.localRotation = Quaternion.Euler(0, 0, finalTargetLocalRotation);
+            spinTween = null;
+            isSpinning = false;
+
+            if (useBlbGameplaySounds)
+            {
+                AudioManager.Instance?.StopBlbWheelRolling();
+                AudioManager.Instance?.PlayBlbWheelStop();
             }
-            lastAngle = currentAngle;
+
+            onComplete?.Invoke();
         });
+    }
 
-        yield return new WaitForSeconds(spinDuration);
+    private void OnDisable()
+    {
+        if (!isSpinning) return;
 
-        // Snap to perfect alignment
-        wheelRect.localRotation = Quaternion.Euler(0, 0, finalTargetLocalRotation);
-
+        spinTween?.Kill();
+        spinTween = null;
         isSpinning = false;
-        onComplete?.Invoke();
+        if (useBlbGameplaySounds) AudioManager.Instance?.StopBlbWheelRolling();
     }
 
 

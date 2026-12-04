@@ -166,7 +166,7 @@ public class GameManager : MonoBehaviour
 
     #region Spin Control
     
-    internal void RequestSpin()
+    internal void RequestSpin(bool fromSpinButton = false)
     {
         if (waitingForFreeSpinStart) return;
 
@@ -183,7 +183,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        StartSpin();
+        StartSpin(fromSpinButton);
     }
 
     internal void RequestStop()
@@ -202,7 +202,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void StartSpin()
+    private void StartSpin(bool fromSpinButton)
     {
         if (lastResult != null)
         {
@@ -220,7 +220,7 @@ public class GameManager : MonoBehaviour
             if (playerData.balance < 0) playerData.balance = 0;
         }
 
-        uiManager.OnSpinStarted();
+        uiManager.OnSpinStarted(fromSpinButton);
 
         if (slotView != null)
         {
@@ -361,6 +361,8 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator PresentBlbBonusWheel(SpinResult result)
     {
+        // Keep the spin's replay choice if Autoplay ends while the wheel is open.
+        bool replayIndividualLines = !isAutoPlaying;
         IsPresentingBlbBonusWheel = true;
         currentState = GameState.ShowingWin;
         uiManager.OnBlbBonusWheelAnimationStarted(result.lineWin);
@@ -374,17 +376,7 @@ public class GameManager : MonoBehaviour
         // The server has already settled the wheel award. Reveal that balance after the popup fades.
         playerData = result.playerData;
         uiManager.UpdateBalanceDisplay();
-        if (isAutoPlaying)
-        {
-            // Let every paid and wheel-triggering line finish before charging the next bet.
-            bool replayDone = false;
-            slotView.ReplayBlbBonusWheelWinLines(result, () => replayDone = true);
-            yield return new WaitUntil(() => replayDone);
-        }
-        else
-        {
-            slotView.ReplayBlbBonusWheelWinLines(result);
-        }
+        slotView.FinishBlbBonusWheelWinLines(result, replayIndividualLines);
 
         IsPresentingBlbBonusWheel = false;
         spinCoroutine = null;
@@ -868,6 +860,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        AudioManager.Instance?.StopBlbReelSpinning();
         bool wasShowingWin = currentState == GameState.ShowingWin;
         if (spinCoroutine != null)
         {
@@ -895,6 +888,7 @@ public class GameManager : MonoBehaviour
 
     internal void ExitGame()
     {
+        AudioManager.Instance?.StopBlbReelSpinning();
         socketManager.CloseSocket();
 
     }
