@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: eb62f5a172b34424896f050ec6330be1, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -88,15 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad710797c4c5a49d98a053ecb28392bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImageAnimation
-  textureArray:
-  - {fileID: 21300000, guid: eb62f5a172b34424896f050ec6330be1, type: 3}
-  - {fileID: 21300000, guid: 2650e0ead84514d6584b1c489805849b, type: 3}
-  - {fileID: 21300000, guid: d01e76bd722e74624b61d060a14ad9aa, type: 3}
-  - {fileID: 21300000, guid: 9ff11c7476a1749ed9bbd768034d4f67, type: 3}
-  - {fileID: 21300000, guid: a346c8e4d947d45cebdd85b6c4139f5e, type: 3}
-  - {fileID: 21300000, guid: 02d3f44f545054cf1ba8ec4d04161301, type: 3}
-  - {fileID: 21300000, guid: ca5be4077337d4d069ce32f8b0768e67, type: 3}
-  - {fileID: 21300000, guid: 9aab576c1e44d44809d58b73c8ed1a6c, type: 3}
+  textureArray: []
   rendererDelegate: {fileID: 5055663082484229935}
   useSharedMaterial: 1
   doLoopAnimation: 1
