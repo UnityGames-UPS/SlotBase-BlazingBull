@@ -37,10 +37,6 @@ public class OCController : MonoBehaviour
     [SerializeField] private Vector3 landscapeSlotPosition = Vector3.zero;
     [SerializeField] private Vector3 portraitSlotPosition = new Vector3(0f, -150f, 0f);
 
-    [Header("Info Page & Guide Settings")]
-    [SerializeField] private RectTransform infoPageScrollObject;
-    [SerializeField] private RectTransform guideScrollObject;
-
     [Header("Animation Settings")]
     [SerializeField] private float transitionDuration = 0.2f;
 
@@ -99,11 +95,11 @@ public class OCController : MonoBehaviour
         // 2. Toggle Landscape vs Portrait Background Objects
         if (landscapeBackground != null)
         {
-            landscapeBackground.SetActive(!isMobilePortrait);
+            //landscapeBackground.SetActive(!isMobilePortrait);
         }
         if (portraitBackground != null)
         {
-            portraitBackground.SetActive(isMobilePortrait);
+            //portraitBackground.SetActive(isMobilePortrait);
         }
 
         // Toggle Wheel Landscape vs Portrait Background Objects
@@ -171,38 +167,6 @@ public class OCController : MonoBehaviour
             {
                 slotObject.localScale = targetScale;
                 slotObject.localPosition = targetPosition;
-            }
-        }
-
-        // 6. Update Info Page Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
-        if (infoPageScrollObject != null)
-        {
-            float targetHeight = isMobilePortrait ? 1920f : 1080f;
-            Vector2 targetScrollSize = new Vector2(infoPageScrollObject.sizeDelta.x, targetHeight);
-            if (transitionDuration > 0)
-            {
-                Tween scrollTween = infoPageScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
-                activeTweens.Add(scrollTween);
-            }
-            else
-            {
-                infoPageScrollObject.sizeDelta = targetScrollSize;
-            }
-        }
-
-        // 7. Update Guide Scroll Object Height (1080 for Landscape, 1920 for Mobile Portrait)
-        if (guideScrollObject != null)
-        {
-            float targetHeight = isMobilePortrait ? 1920f : 1080f;
-            Vector2 targetScrollSize = new Vector2(guideScrollObject.sizeDelta.x, targetHeight);
-            if (transitionDuration > 0)
-            {
-                Tween scrollTween = guideScrollObject.DOSizeDelta(targetScrollSize, transitionDuration).SetEase(Ease.OutCubic);
-                activeTweens.Add(scrollTween);
-            }
-            else
-            {
-                guideScrollObject.sizeDelta = targetScrollSize;
             }
         }
     }

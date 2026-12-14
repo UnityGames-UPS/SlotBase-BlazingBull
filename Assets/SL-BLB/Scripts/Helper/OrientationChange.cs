@@ -120,7 +120,7 @@ public class OrientationChange : MonoBehaviour
     {
         lastWidth = width;
         lastHeight = height;
-        isLandscape = width > height;
+        isLandscape = width >= height; // square screens (e.g. 4056x4056) stay landscape
         bool isMobile = IsMobileDevice();
 
         if (isLandscape)
