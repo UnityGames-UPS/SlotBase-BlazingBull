@@ -37,6 +37,10 @@ public class SocketIOManager : MonoBehaviour
   private bool isDestroyed;  // True when scene is unloading or application is quitting
   private bool socketSetupStarted;
 
+  [Header("Focus Timeout")]
+  [Tooltip("Closes the connection after 60 seconds in the background. Keep enabled for production builds.")]
+  [SerializeField] private bool focusTimeoutEnabled = true;
+
   private bool hasFocus = true;
   private float focusLostTime = 0f;
   private Coroutine focusCheckRoutine;
@@ -476,7 +480,7 @@ public class SocketIOManager : MonoBehaviour
     if (!focus)
     {
       focusLostTime = Time.time;
-      if (focusCheckRoutine == null && !isExiting && !isDestroyed)
+      if (focusTimeoutEnabled && focusCheckRoutine == null && !isExiting && !isDestroyed)
         focusCheckRoutine = StartCoroutine(FocusTimeoutCheck());
     }
     else
@@ -491,7 +495,7 @@ public class SocketIOManager : MonoBehaviour
 
   private IEnumerator FocusTimeoutCheck()
   {
-    while (!hasFocus && !isExiting && !isDestroyed)
+    while (focusTimeoutEnabled && !hasFocus && !isExiting && !isDestroyed)
     {
       if (Time.time - focusLostTime >= maxBackgroundTime)
       {
